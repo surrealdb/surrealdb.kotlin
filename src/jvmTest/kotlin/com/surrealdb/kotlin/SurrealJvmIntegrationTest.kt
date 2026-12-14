@@ -5,6 +5,10 @@ import com.surrealdb.kotlin.engine.SurrealFeature
 import com.surrealdb.kotlin.query.RecordId
 import com.surrealdb.kotlin.query.Table
 import kotlinx.coroutines.flow.firstOrNull
+import com.surrealdb.kotlin.error.SurrealAuthenticationException
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
 import kotlinx.coroutines.withTimeoutOrNull
@@ -29,8 +33,8 @@ class SurrealJvmIntegrationTest {
 
         val client = SurrealClient(SurrealClientConfig(url = endpoint))
         try {
-            // Engine capabilities
-            assertTrue(SurrealFeature.ExportImport in client.features)
+            // The HTTP engine advertises no optional features.
+            assertTrue(client.features.isEmpty())
 
             client.signin(
                 buildJsonObject {
@@ -225,6 +229,89 @@ class SurrealJvmIntegrationTest {
             client.kill(subscription.id)
             subscription.cancel()
             client.delete(RecordId("live_person", "one")).await()
+        } finally {
+            client.close()
+        }
+    }
+
+    @Test
+    fun `sessions sharing a websocket never run with each other's context`(): Unit = runBlocking {
+        assumeTrue(System.getenv("SURREAL_RUN_INTEGRATION") == "true")
+        val wsEndpoint = (System.getenv("SURREAL_JVM_ENDPOINT") ?: "http://127.0.0.1:8000")
+            .replace("http://", "ws://").replace("https://", "wss://")
+        val root = buildJsonObject {
+            put("user", JsonPrimitive("root"))
+            put("pass", JsonPrimitive("root"))
+        }
+
+        val client = SurrealClient(SurrealClientConfig(url = wsEndpoint))
+        try {
+            val a = client.newSession().apply { signin(root); use("ns_a", "db_a"); `let`("who", JsonPrimitive("a")) }
+            val b = client.newSession().apply { signin(root); use("ns_b", "db_b") }
+            val anonymous = client.newSession()
+
+            // Before the fix, a context switch could land between another session's
+            // authenticate/use and its query, so queries ran as the wrong session.
+            coroutineScope {
+                repeat(30) {
+                    launch {
+                        val result = a.query("RETURN [session::ns(), session::db(), \$who]").jsonArray[0].jsonObject["result"]
+                        assertEquals("""["ns_a","db_a","a"]""", result.toString())
+                    }
+                    launch {
+                        val result = b.query("RETURN [session::ns(), session::db(), \$who]").jsonArray[0].jsonObject["result"]
+                        assertEquals("""["ns_b","db_b",null]""", result.toString())
+                    }
+                    launch {
+                        val failure = runCatching { anonymous.query("RETURN session::ns()") }.exceptionOrNull()
+                        assertTrue(failure is SurrealAuthenticationException, "an anonymous query ran: $failure")
+                    }
+                }
+            }
+        } finally {
+            client.close()
+        }
+    }
+
+    @Test
+    fun `access tokens are renewed with the refresh token`(): Unit = runBlocking {
+        assumeTrue(System.getenv("SURREAL_RUN_INTEGRATION") == "true")
+        val httpEndpoint = System.getenv("SURREAL_JVM_ENDPOINT") ?: "http://127.0.0.1:8000"
+        val wsEndpoint = httpEndpoint.replace("http://", "ws://").replace("https://", "wss://")
+
+        val admin = SurrealClient(SurrealClientConfig(url = httpEndpoint))
+        try {
+            admin.signin(buildJsonObject {
+                put("user", JsonPrimitive("root"))
+                put("pass", JsonPrimitive("root"))
+            })
+            admin.query("DEFINE NAMESPACE IF NOT EXISTS renewal; USE NS renewal; DEFINE DATABASE IF NOT EXISTS renewal")
+            admin.use("renewal", "renewal")
+            admin.query(
+                "DEFINE ACCESS OVERWRITE account ON DATABASE TYPE RECORD " +
+                    "SIGNUP (CREATE user SET name = \$name) " +
+                    "SIGNIN (SELECT * FROM user WHERE name = \$name) " +
+                    "WITH REFRESH DURATION FOR TOKEN 10s, FOR SESSION 1h",
+            )
+        } finally {
+            admin.close()
+        }
+
+        // The token lasts 10s; renewing 9s before it expires starts the renewal after about 1s.
+        val client = SurrealClient(SurrealClientConfig(url = wsEndpoint, tokenRenewalLeadMillis = 9_000))
+        try {
+            client.signup(buildJsonObject {
+                put("ns", JsonPrimitive("renewal"))
+                put("db", JsonPrimitive("renewal"))
+                put("ac", JsonPrimitive("account"))
+                put("name", JsonPrimitive("ada"))
+            })
+            val first = client.accessToken()
+            withTimeout(8_000) { while (client.accessToken() == first) delay(50) }
+
+            // The renewed token works, and the namespace it carries is in use.
+            val result = client.query("RETURN [\$access, session::ns()]").jsonArray[0].jsonObject["result"]
+            assertEquals("""["account","renewal"]""", result.toString())
         } finally {
             client.close()
         }

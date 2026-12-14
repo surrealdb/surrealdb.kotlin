@@ -147,21 +147,35 @@ class RpcMethodsTest {
     // ── session variables ──
 
     @Test
-    fun `let sends key and value`() = runTest {
+    fun `let sends nothing and its variables go with each query of the session`() = runTest {
         val h = Harness()
         h.client.`let`("k", JsonPrimitive("v"))
-        assertEquals("let", h.lastMethod)
-        assertEquals("k", h.lastParams?.get(0)?.jsonPrimitive?.content)
-        assertEquals("v", h.lastParams?.get(1)?.jsonPrimitive?.content)
+        h.client.`let`("shadowed", JsonPrimitive("session"))
+        assertEquals(null, h.lastMethod)
+
+        h.client.query("RETURN [\$k, \$shadowed]", buildJsonObject { put("shadowed", JsonPrimitive("query")) })
+        val vars = h.lastParams?.get(1)?.jsonObject
+        assertEquals("v", vars?.get("k")?.jsonPrimitive?.content)
+        assertEquals("query", vars?.get("shadowed")?.jsonPrimitive?.content)
     }
 
     @Test
-    fun `unset sends only the key`() = runTest {
+    fun `variables stay with their own session`() = runTest {
         val h = Harness()
-        h.client.unset("k")
-        assertEquals("unset", h.lastMethod)
+        val other = h.client.newSession()
+        h.client.`let`("k", JsonPrimitive("v"))
+
+        other.query("RETURN \$k")
         assertEquals(1, h.lastParams?.size)
-        assertEquals("k", h.lastParams?.get(0)?.jsonPrimitive?.content)
+    }
+
+    @Test
+    fun `unset removes the variable from later queries`() = runTest {
+        val h = Harness()
+        h.client.`let`("k", JsonPrimitive("v"))
+        h.client.unset("k")
+        h.client.query("RETURN \$k")
+        assertEquals(1, h.lastParams?.size)
     }
 
     // ── query ──

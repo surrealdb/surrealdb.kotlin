@@ -105,24 +105,27 @@ internal class ConnectionController(
     suspend fun authenticate(sessionId: String, token: String): JsonElement =
         engine.authenticate(token, snapshot(sessionId))
 
+    suspend fun refresh(sessionId: String, tokens: kotlinx.serialization.json.JsonObject): JsonElement =
+        engine.refresh(tokens, snapshot(sessionId))
+
     suspend fun invalidate(sessionId: String): JsonElement =
         engine.invalidate(snapshot(sessionId))
 
     suspend fun reset(sessionId: String): JsonElement =
         engine.reset(snapshot(sessionId))
 
-    suspend fun set(sessionId: String, name: String, value: JsonElement): JsonElement =
-        engine.set(name, value, snapshot(sessionId))
-
-    suspend fun unset(sessionId: String, name: String): JsonElement =
-        engine.unset(name, snapshot(sessionId))
-
     suspend fun query(
         sessionId: String,
         sql: String,
         vars: kotlinx.serialization.json.JsonObject?,
         txn: String? = null,
-    ): JsonElement = engine.query(sql, vars, snapshot(sessionId), txn)
+    ): JsonElement {
+        val snap = snapshot(sessionId)
+        // Session variables live here, not on the server: an HTTP request runs in a fresh server
+        // session, and over WebSocket every SDK session shares one. A query's own vars win.
+        val merged = if (snap.variables.isEmpty()) vars else kotlinx.serialization.json.JsonObject(snap.variables + vars.orEmpty())
+        return engine.query(sql, merged, snap, txn)
+    }
 
     // ── Client-side transactions ─────────────────────────────────────────────
 
@@ -192,7 +195,13 @@ internal class ConnectionController(
             val delayMs = (fireAt - now).coerceAtLeast(0)
             s.renewalJob = scope.launch {
                 kotlinx.coroutines.delay(delayMs)
-                runCatching { onRenew() }
+                try {
+                    onRenew()
+                } catch (cause: kotlinx.coroutines.CancellationException) {
+                    throw cause
+                } catch (cause: Throwable) {
+                    engine.publishEvent(SurrealConnectionEvent.Error(cause))
+                }
             }
         }
     }

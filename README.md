@@ -13,9 +13,10 @@ API surface and behaviour mirror [surrealdb.js v2.0.3](https://github.com/surrea
 - Two engines with explicit capability sets (`SurrealFeature`). Live queries require a WebSocket URL.
 - WebSocket reconnection with configurable exponential backoff and pending-call replay across drops.
 - Multi-session support: `client.newSession()` returns an isolated session that shares the underlying connection.
+- Session variables: `let` and `unset` keep a session's variables client-side and send them with each of that session's queries, so they never reach another session.
 - Connection lifecycle exposed as a `SharedFlow<SurrealConnectionEvent>` (`Connecting`, `Connected`, `Disconnected`, `Reconnecting`, `Error`).
 - Auto authentication: an optional `credentialProvider` callback re-signs in and retries on auth failure.
-- JWT auto-renewal: when a signin response carries a refresh token, renewal is scheduled before the access token's `exp` claim.
+- JWT auto-renewal: when a signin response carries a refresh token, the token pair is exchanged over the `refresh` RPC (SurrealDB 3.0+) before the access token's `exp` claim. A failed renewal is published as a `SurrealConnectionEvent.Error`.
 - Client-side transactions via `begin` / `commit` / `cancel` RPCs with the transaction id carried in the JSON-RPC envelope's `txn` field — every CRUD method inside the block is automatically scoped to that transaction.
 - Coroutines `Flow` API for live query notifications.
 - Fluent query builder DSL: `client.select(Table("user")).where(field("age") gt 18).limit(10).awaitAs<List<User>>()`. Every CRUD operation compiles to local SurrealQL with bound parameters and dispatches via the `query` RPC, mirroring [surrealdb.js v2.0.3](https://github.com/surrealdb/surrealdb.js).
@@ -26,8 +27,7 @@ API surface and behaviour mirror [surrealdb.js v2.0.3](https://github.com/surrea
 The driver speaks JSON-RPC over both HTTP and WebSocket. The transport is picked from the URL scheme.
 
 - Server: `ping`, `version`, `use`
-- Auth: `signup`, `signin`, `authenticate`, `invalidate`, `reset`
-- Session variables: `let`, `unset`
+- Auth: `signup`, `signin`, `authenticate`, `refresh`, `invalidate`, `reset`
 - Queries: `query`
 - Transactions: `begin`, `commit`, `cancel` (WebSocket only)
 - Live: `live`, `kill` (WebSocket only)
@@ -185,7 +185,7 @@ if (client.supports(SurrealFeature.LiveQueries)) {
 }
 ```
 
-`HttpEngine` only advertises `ExportImport` and `SurrealML`. `WebSocketEngine` additionally advertises `LiveQueries`, `Sessions`, `Transactions`, and `RefreshTokens`. Calling an unsupported method throws `SurrealFeatureNotSupportedException`.
+`HttpEngine` advertises no optional features. `WebSocketEngine` advertises `LiveQueries`, `Sessions`, `Transactions`, and `RefreshTokens`. Import and export are not implemented yet, so neither engine advertises `ExportImport`, and `SurrealML` is deprecated because SurrealDB 4.0 removed it. Calling an unsupported method throws `SurrealFeatureNotSupportedException`.
 
 ## Agent Memory
 

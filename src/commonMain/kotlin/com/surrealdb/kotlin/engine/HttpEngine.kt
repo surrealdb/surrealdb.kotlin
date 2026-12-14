@@ -21,10 +21,7 @@ internal class HttpEngine(
     codec: SurrealCodec,
 ) : RpcEngine(config, httpClient, codec) {
 
-    override val features: Set<SurrealFeature> = setOf(
-        SurrealFeature.ExportImport,
-        SurrealFeature.SurrealML,
-    )
+    override val features: Set<SurrealFeature> = emptySet()
 
     @Volatile private var started = false
 
