@@ -11,12 +11,11 @@ public class InsertQuery internal constructor(
     private val data: JsonElement,
 ) {
     public fun compile(): BoundQuery {
-        // INSERT INTO requires a table reference; `type::table($tb)` doesn't
-        // parse here, but a bound table name does. Bindings still keep user
-        // input out of the SurrealQL string.
+        // `type::table($tb)` does not parse after INSERT INTO, and SurrealDB 2.x refuses a bound
+        // string there, so the table name is written as an escaped identifier.
         val q = BoundQuery()
         q.appendLiteral("INSERT INTO ")
-        q.bind(kotlinx.serialization.json.JsonPrimitive(into.name))
+        q.appendLiteral(escapeIdent(into.name))
         q.appendLiteral(" ")
         q.bind(data)
         return q
@@ -37,7 +36,7 @@ public class InsertRelationQuery internal constructor(
     public fun compile(): BoundQuery {
         val q = BoundQuery()
         q.appendLiteral("INSERT RELATION INTO ")
-        q.bind(kotlinx.serialization.json.JsonPrimitive(into.name))
+        q.appendLiteral(escapeIdent(into.name))
         q.appendLiteral(" ")
         q.bind(data)
         return q

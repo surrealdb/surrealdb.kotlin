@@ -18,10 +18,12 @@ import io.ktor.http.HttpStatusCode
 import io.ktor.util.flattenEntries
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
+import kotlinx.serialization.DeserializationStrategy
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonNull
+import kotlinx.serialization.json.JsonObject
 import kotlin.time.Duration
 
 internal val DEFAULT_TIMEOUT: Duration = Duration.parse("PT30S")
@@ -49,6 +51,10 @@ internal fun quotePath(value: String): String = buildString(value.length) {
 private val hexDigits: CharArray = "0123456789ABCDEF".toCharArray()
 
 internal const val ON_BEHALF_OF_HEADER: String = "X-Spectron-On-Behalf-Of"
+
+/** The array under [name] in a `{name: [...], page}` list response, or the body itself if it is an array. */
+// shortcut: drops `page`, so a list returns its first page only; cursor pagination is a separate gap.
+internal fun JsonElement.listField(name: String): JsonElement = (this as? JsonObject)?.get(name) ?: this
 
 /** Build the optional delegation header. Empty when no principal is supplied. */
 internal fun onBehalfOfHeader(principal: String?): Map<String, String> =
@@ -247,6 +253,13 @@ internal class AgentMemoryTransport(
         val text = response.bodyAsText()
         val body: JsonElement? = if (text.isEmpty()) null else runCatching { decodeJson(text) }.getOrNull()
         throw errorFromResponse(status, body, headerMap)
+    }
+
+    /** Decodes a response body. A missing or unexpected body is an [AgentMemoryTransportException]. */
+    fun <T> decode(deserializer: DeserializationStrategy<T>, body: JsonElement?): T = try {
+        json.decodeFromJsonElement(deserializer, body ?: throw SerializationException("The response had no body"))
+    } catch (cause: SerializationException) {
+        throw AgentMemoryTransportException(title = "Unexpected response", detail = cause.message, cause = cause)
     }
 
     private fun decodeJson(text: String): JsonElement = try {

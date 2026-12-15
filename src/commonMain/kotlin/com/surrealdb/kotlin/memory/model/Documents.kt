@@ -3,6 +3,15 @@ package com.surrealdb.kotlin.memory.model
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.JsonElement
 
+/** Where a page sits in a list. Follow [nextCursor] for the next page. */
+@Serializable
+public data class PageMeta(
+    val hasMore: Boolean = false,
+    val nextCursor: String? = null,
+    /** Total matching rows, sent only when the request asked for a count. */
+    val totalSize: Long? = null,
+)
+
 @Serializable
 public data class ChunkJson(
     val charEnd: Int,
@@ -18,9 +27,7 @@ public data class ChunkJson(
 @Serializable
 public data class ChunkPageJson(
     val chunks: List<ChunkJson> = emptyList(),
-    val page: Int = 0,
-    val pageSize: Int = 0,
-    val total: Int = 0,
+    val page: PageMeta? = null,
 )
 
 @Serializable
@@ -46,9 +53,7 @@ public data class DocumentJson(
 @Serializable
 public data class DocumentPageJson(
     val documents: List<DocumentJson> = emptyList(),
-    val page: Int = 0,
-    val pageSize: Int = 0,
-    val total: Int = 0,
+    val page: PageMeta? = null,
 )
 
 @Serializable
@@ -75,9 +80,7 @@ public data class KeywordJson(
 @Serializable
 public data class KeywordPageJson(
     val keywords: List<KeywordJson> = emptyList(),
-    val page: Int = 0,
-    val pageSize: Int = 0,
-    val total: Int = 0,
+    val page: PageMeta? = null,
 )
 
 @Serializable

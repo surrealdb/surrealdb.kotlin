@@ -41,7 +41,7 @@ internal abstract class RpcEngine(
 
     final override val events: SharedFlow<SurrealConnectionEvent> = _events.asSharedFlow()
 
-    protected fun publishEvent(event: SurrealConnectionEvent) {
+    final override fun publishEvent(event: SurrealConnectionEvent) {
         _events.tryEmit(event)
     }
 
@@ -93,23 +93,14 @@ internal abstract class RpcEngine(
     override suspend fun authenticate(token: String, session: SessionSnapshot): JsonElement =
         unwrap(dispatch(newRequest("authenticate", listOf(JsonPrimitive(token))), session))
 
+    override suspend fun refresh(tokens: JsonObject, session: SessionSnapshot): JsonElement =
+        unwrap(dispatch(newRequest("refresh", listOf(tokens)), session))
+
     override suspend fun invalidate(session: SessionSnapshot): JsonElement =
         unwrap(dispatch(newRequest("invalidate", emptyList()), session))
 
     override suspend fun reset(session: SessionSnapshot): JsonElement =
         unwrap(dispatch(newRequest("reset", emptyList()), session))
-
-    override suspend fun set(
-        name: String,
-        value: JsonElement,
-        session: SessionSnapshot,
-    ): JsonElement = unwrap(dispatch(
-        newRequest("let", listOf(JsonPrimitive(name), value)),
-        session,
-    ))
-
-    override suspend fun unset(name: String, session: SessionSnapshot): JsonElement =
-        unwrap(dispatch(newRequest("unset", listOf(JsonPrimitive(name))), session))
 
     override suspend fun begin(session: SessionSnapshot): String {
         val result = unwrap(dispatch(newRequest("begin", emptyList()), session))

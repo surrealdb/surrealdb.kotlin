@@ -1,0 +1,315 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>AnnotationOnSeparateLine:Enums.kt$BatchExtractionMode.PER_MESSAGE$@SerialName("per_message")</ID>
+    <ID>AnnotationOnSeparateLine:Enums.kt$BatchExtractionMode.WHOLE_CONVERSATION$@SerialName("whole_conversation")</ID>
+    <ID>AnnotationOnSeparateLine:Enums.kt$DocumentStatus.CHUNKING$@SerialName("chunking")</ID>
+    <ID>AnnotationOnSeparateLine:Enums.kt$DocumentStatus.EMBEDDING$@SerialName("embedding")</ID>
+    <ID>AnnotationOnSeparateLine:Enums.kt$DocumentStatus.EXTRACTING$@SerialName("extracting")</ID>
+    <ID>AnnotationOnSeparateLine:Enums.kt$DocumentStatus.EXTRACTING_NODES$@SerialName("extracting_nodes")</ID>
+    <ID>AnnotationOnSeparateLine:Enums.kt$DocumentStatus.FAILED$@SerialName("failed")</ID>
+    <ID>AnnotationOnSeparateLine:Enums.kt$DocumentStatus.KEYWORDING$@SerialName("keywording")</ID>
+    <ID>AnnotationOnSeparateLine:Enums.kt$DocumentStatus.QUEUED$@SerialName("queued")</ID>
+    <ID>AnnotationOnSeparateLine:Enums.kt$DocumentStatus.READY$@SerialName("ready")</ID>
+    <ID>AnnotationOnSeparateLine:Enums.kt$GraphEdgeKind.DOCUMENT_LINK$@SerialName("document_link")</ID>
+    <ID>AnnotationOnSeparateLine:Enums.kt$GraphEdgeKind.DOCUMENT_SUMMARY$@SerialName("document_summary")</ID>
+    <ID>AnnotationOnSeparateLine:Enums.kt$GraphEdgeKind.HYBRID_GRAPH$@SerialName("hybrid_graph")</ID>
+    <ID>AnnotationOnSeparateLine:Enums.kt$GraphEdgeKind.KEYWORD_COOCCURRENCE$@SerialName("keyword_cooccurrence")</ID>
+    <ID>AnnotationOnSeparateLine:Enums.kt$GraphEdgeKind.KNOWLEDGE_HAS_KEYWORD$@SerialName("knowledge_has_keyword")</ID>
+    <ID>AnnotationOnSeparateLine:Enums.kt$GraphEdgeKind.SECTION_MATCH$@SerialName("section_match")</ID>
+    <ID>AnnotationOnSeparateLine:Enums.kt$InferMode.FULL$@SerialName("full")</ID>
+    <ID>AnnotationOnSeparateLine:Enums.kt$InferMode.NONE$@SerialName("none")</ID>
+    <ID>AnnotationOnSeparateLine:Enums.kt$InferMode.PREVIEW$@SerialName("preview")</ID>
+    <ID>AnnotationOnSeparateLine:Enums.kt$InferMode.TRIPLES$@SerialName("triples")</ID>
+    <ID>AnnotationOnSeparateLine:Enums.kt$MemoryCategory.CONTEXT$@SerialName("context")</ID>
+    <ID>AnnotationOnSeparateLine:Enums.kt$MemoryCategory.IDENTITY$@SerialName("identity")</ID>
+    <ID>AnnotationOnSeparateLine:Enums.kt$MemoryCategory.KNOWLEDGE$@SerialName("knowledge")</ID>
+    <ID>AnnotationOnSeparateLine:Enums.kt$QueryKind.DIRECT_LOOKUP$@SerialName("direct_lookup")</ID>
+    <ID>AnnotationOnSeparateLine:Enums.kt$QueryKind.FULL_CONTEXT$@SerialName("full_context")</ID>
+    <ID>AnnotationOnSeparateLine:Enums.kt$QueryKind.HYBRID$@SerialName("hybrid")</ID>
+    <ID>AnnotationOnSeparateLine:Enums.kt$QueryMode.BM25$@SerialName("bm25")</ID>
+    <ID>AnnotationOnSeparateLine:Enums.kt$QueryMode.HYBRID$@SerialName("hybrid")</ID>
+    <ID>AnnotationOnSeparateLine:Enums.kt$QueryMode.HYBRID_GRAPH$@SerialName("hybrid_graph")</ID>
+    <ID>AnnotationOnSeparateLine:Enums.kt$QueryMode.VECTOR$@SerialName("vector")</ID>
+    <ID>AnnotationOnSeparateLine:Enums.kt$ResultKind.ACTION$@SerialName("action")</ID>
+    <ID>AnnotationOnSeparateLine:Enums.kt$ResultKind.ATTRIBUTE$@SerialName("attribute")</ID>
+    <ID>AnnotationOnSeparateLine:Enums.kt$ResultKind.CHUNK$@SerialName("chunk")</ID>
+    <ID>AnnotationOnSeparateLine:Enums.kt$ResultKind.ENTITY$@SerialName("entity")</ID>
+    <ID>AnnotationOnSeparateLine:Enums.kt$ResultKind.MEMORY_CHUNK$@SerialName("memory_chunk")</ID>
+    <ID>AnnotationOnSeparateLine:Enums.kt$ResultKind.SECTION$@SerialName("section")</ID>
+    <ID>AnnotationOnSeparateLine:Enums.kt$ResultKind.TURN$@SerialName("turn")</ID>
+    <ID>AnnotationOnSeparateLine:Enums.kt$Tier.CACHE$@SerialName("cache")</ID>
+    <ID>AnnotationOnSeparateLine:Enums.kt$Tier.DIRECT$@SerialName("direct")</ID>
+    <ID>AnnotationOnSeparateLine:Enums.kt$Tier.ESCALATED$@SerialName("escalated")</ID>
+    <ID>AnnotationOnSeparateLine:Enums.kt$Tier.FULL_CONTEXT$@Deprecated("The server no longer sends this tier; it sends ESCALATED.") @SerialName("full_context")</ID>
+    <ID>AnnotationOnSeparateLine:Enums.kt$Tier.HYBRID$@SerialName("hybrid")</ID>
+    <ID>AnnotationOnSeparateLine:Enums.kt$TurnRole.ASSISTANT$@SerialName("assistant")</ID>
+    <ID>AnnotationOnSeparateLine:Enums.kt$TurnRole.SYSTEM$@SerialName("system")</ID>
+    <ID>AnnotationOnSeparateLine:Enums.kt$TurnRole.TOOL$@SerialName("tool")</ID>
+    <ID>AnnotationOnSeparateLine:Enums.kt$TurnRole.USER$@SerialName("user")</ID>
+    <ID>ArgumentListWrapping:AgentMemoryException.kt$( status, title, detail, typeUri, instance, extensions, retryAfter = parseRetryAfter(headers), )</ID>
+    <ID>ArgumentListWrapping:AgentMemoryParityTest.kt$AgentMemoryParityTest$("""{"status":"ok"}""", recorded)</ID>
+    <ID>ArgumentListWrapping:AgentMemoryParityTest.kt$AgentMemoryParityTest$("acme", "sk", "https://api.memory.dev", httpClient = jsonEngine("""{"status":"ok"}""", recorded))</ID>
+    <ID>ArgumentListWrapping:AgentMemoryPlacementTest.kt$AgentMemoryPlacementTest$("https://api.memory.dev/api/v1/ctx/inspect?ref=entity%3APerson%2Ftobie", rec.single().url.toString())</ID>
+    <ID>ArgumentListWrapping:AgentMemoryWireTest.kt$AgentMemoryWireTest$( "ctx", "sk", "https://api.memory.dev", httpClient = HttpClient( MockEngine { request -> record += request respond(body, HttpStatusCode.OK, headersOf(HttpHeaders.ContentType, "application/json")) }, ), )</ID>
+    <ID>ArgumentListWrapping:ConnectionController.kt$ConnectionController$(snap.variables + vars.orEmpty())</ID>
+    <ID>ArgumentListWrapping:Documents.kt$("metadata" to json.encodeToString(JsonObject.serializer(), metadata))</ID>
+    <ID>ArgumentListWrapping:Documents.kt$("scopes", buildJsonArray { clauses.forEach { clause -> add(buildJsonArray { clause.forEach { add(it) } }) } })</ID>
+    <ID>ArgumentListWrapping:Documents.kt$(buildJsonArray { clause.forEach { add(it) } })</ID>
+    <ID>ArgumentListWrapping:Documents.kt$(it)</ID>
+    <ID>ArgumentListWrapping:Memory.kt$MemoryNamespace$("messages", buildJsonArray { messages.forEach { add(transport.json.encodeToJsonElement(BatchMessage.serializer(), it)) } })</ID>
+    <ID>ArgumentListWrapping:Memory.kt$MemoryNamespace$("triples", buildJsonArray { list.forEach { add(transport.json.encodeToJsonElement(Triple.serializer(), it)) } })</ID>
+    <ID>ArgumentListWrapping:Memory.kt$MemoryNamespace$(BatchMessage.serializer(), it)</ID>
+    <ID>ArgumentListWrapping:Memory.kt$MemoryNamespace$(Triple.serializer(), it)</ID>
+    <ID>ArgumentListWrapping:Memory.kt$MemoryNamespace$(transport.json.encodeToJsonElement(BatchMessage.serializer(), it))</ID>
+    <ID>ArgumentListWrapping:Memory.kt$MemoryNamespace$(transport.json.encodeToJsonElement(Triple.serializer(), it))</ID>
+    <ID>ArgumentListWrapping:QueryBuilderTest.kt$QueryBuilderTest$("DELETE ONLY type::record(")</ID>
+    <ID>ArgumentListWrapping:QueryBuilderTest.kt$QueryBuilderTest$("INSERT INTO `my-table\\`x` $")</ID>
+    <ID>ArgumentListWrapping:QueryBuilderTest.kt$QueryBuilderTest$("my-table`x")</ID>
+    <ID>ArgumentListWrapping:QueryBuilderTest.kt$QueryBuilderTest$("person", "a")</ID>
+    <ID>ArgumentListWrapping:QueryBuilderTest.kt$QueryBuilderTest$(1)</ID>
+    <ID>ArgumentListWrapping:QueryBuilderTest.kt$QueryBuilderTest$(DeleteQuery(dispatcher, RecordId("person", "a")).compile().surql.startsWith("DELETE ONLY type::record("))</ID>
+    <ID>ArgumentListWrapping:QueryBuilderTest.kt$QueryBuilderTest$(InsertQuery(dispatcher, Table("my-table`x"), JsonPrimitive(1)).compile().surql.startsWith("INSERT INTO `my-table\\`x` $"))</ID>
+    <ID>ArgumentListWrapping:QueryBuilderTest.kt$QueryBuilderTest$(JsonPrimitive("person:1") in SelectQuery(dispatcher, RecordId("person", 1)).compile().bindings.values)</ID>
+    <ID>ArgumentListWrapping:QueryBuilderTest.kt$QueryBuilderTest$(JsonPrimitive("person:`1`") in SelectQuery(dispatcher, RecordId("person", "1")).compile().bindings.values)</ID>
+    <ID>ArgumentListWrapping:QueryBuilderTest.kt$QueryBuilderTest$(dispatcher, RecordId("person", "a"))</ID>
+    <ID>ArgumentListWrapping:QueryBuilderTest.kt$QueryBuilderTest$(dispatcher, Table("my-table`x"), JsonPrimitive(1))</ID>
+    <ID>ArgumentListWrapping:SurqlTest.kt$SurqlTest$("SELECT * FROM ")</ID>
+    <ID>ArgumentListWrapping:SurqlTest.kt$SurqlTest$("SELECT * FROM user:1..5", BoundQuery().appendLiteral("SELECT * FROM ").appendValue(RecordIdRange("user", 1, 5)).surql)</ID>
+    <ID>ArgumentListWrapping:SurqlTest.kt$SurqlTest$("user", 1, 5)</ID>
+    <ID>ArgumentListWrapping:SurqlTest.kt$SurqlTest$(RecordIdRange("user", 1, 5))</ID>
+    <ID>ArgumentListWrapping:SurrealJvmIntegrationTest.kt$SurrealJvmIntegrationTest$("RETURN [session::ns(), session::db(), \$who]")</ID>
+    <ID>ArgumentListWrapping:SurrealJvmIntegrationTest.kt$SurrealJvmIntegrationTest$("escaped")</ID>
+    <ID>ArgumentListWrapping:SurrealJvmIntegrationTest.kt$SurrealJvmIntegrationTest$("key", JsonPrimitive("escaped"))</ID>
+    <ID>ArgumentListWrapping:SurrealJvmIntegrationTest.kt$SurrealJvmIntegrationTest$("n", JsonPrimitive(3))</ID>
+    <ID>ArgumentListWrapping:SurrealJvmIntegrationTest.kt$SurrealJvmIntegrationTest$("target")</ID>
+    <ID>ArgumentListWrapping:SurrealJvmIntegrationTest.kt$SurrealJvmIntegrationTest$("target", "a`b\\c")</ID>
+    <ID>ArgumentListWrapping:SurrealJvmIntegrationTest.kt$SurrealJvmIntegrationTest$(3)</ID>
+    <ID>ArgumentListWrapping:SurrealJvmIntegrationTest.kt$SurrealJvmIntegrationTest$(3, client.update(Table("target")).content(buildJsonObject { put("n", JsonPrimitive(3)) }).await().jsonArray.size)</ID>
+    <ID>ArgumentListWrapping:SurrealJvmIntegrationTest.kt$SurrealJvmIntegrationTest$(RecordId("target", "a`b\\c"))</ID>
+    <ID>ArgumentListWrapping:SurrealJvmIntegrationTest.kt$SurrealJvmIntegrationTest$(Table("target"))</ID>
+    <ID>ArgumentListWrapping:SurrealJvmIntegrationTest.kt$SurrealJvmIntegrationTest$(buildJsonObject { put("key", JsonPrimitive("escaped")) })</ID>
+    <ID>ArgumentListWrapping:SurrealJvmIntegrationTest.kt$SurrealJvmIntegrationTest$(buildJsonObject { put("n", JsonPrimitive(3)) })</ID>
+    <ID>ArgumentListWrapping:Value.kt$RecordIdRange$(::keyText)</ID>
+    <ID>ArgumentListWrapping:Value.kt$RecordIdRange$(table)</ID>
+    <ID>CyclomaticComplexMethod:AgentMemoryException.kt$internal fun errorFromResponse( status: Int, body: JsonElement?, headers: Map&lt;String, String>, ): AgentMemoryException</ID>
+    <ID>CyclomaticComplexMethod:Documents.kt$internal fun buildDocumentQueryPayload( query: String, mode: QueryMode?, k: Int?, threshold: Double?, vectorWeight: Double?, rrfK: Double?, graphAlpha: Double?, graphEdges: List&lt;GraphEdgeKind>?, graphDepth: Int?, expandGraph: Boolean?, decomposeQuery: Boolean?, useHyde: Boolean?, useReranker: Boolean?, filter: QueryFilter?, location: DocGeoFilterJson?, transport: AgentMemoryTransport, ): JsonObject</ID>
+    <ID>CyclomaticComplexMethod:SurrealErrorKind.kt$private fun authReason(tag: Tag): SurrealErrorKind.NotAllowed.AuthReason</ID>
+    <ID>Filename:Codec.kt$com.surrealdb.kotlin.internal.Codec.kt</ID>
+    <ID>Filename:Entities.kt$com.surrealdb.kotlin.memory.ns.Entities.kt</ID>
+    <ID>Filename:Keys.kt$com.surrealdb.kotlin.memory.ns.Keys.kt</ID>
+    <ID>Filename:Lifecycle.kt$com.surrealdb.kotlin.memory.ns.Lifecycle.kt</ID>
+    <ID>Filename:SurrealAuth.kt$com.surrealdb.kotlin.SurrealAuth.kt</ID>
+    <ID>Filename:Traces.kt$com.surrealdb.kotlin.memory.ns.Traces.kt</ID>
+    <ID>FunctionNaming:SurrealSession.kt$SurrealSession$public suspend fun `let`(key: String, value: JsonElement): JsonElement</ID>
+    <ID>FunctionOnlyReturningConstant:Codec.kt$SurrealCodec$fun contentTypeHeader(): String</ID>
+    <ID>FunctionParameterNaming:SurrealQueryable.kt$SurrealQueryable$`in`: Any</ID>
+    <ID>ImportOrdering:AgentMemory.kt$import com.surrealdb.kotlin.memory.model.AuditRowJson import com.surrealdb.kotlin.memory.model.BatchMessage import com.surrealdb.kotlin.memory.model.ChatResponseJson import com.surrealdb.kotlin.memory.model.ConsolidateResponseJson import com.surrealdb.kotlin.memory.model.ContextQueryResponseJson import com.surrealdb.kotlin.memory.model.ElaborateResponseJson import com.surrealdb.kotlin.memory.model.FactsBatchResponseJson import com.surrealdb.kotlin.memory.model.FactsResponseJson import com.surrealdb.kotlin.memory.model.ForgetResponseJson import com.surrealdb.kotlin.memory.model.GeoFilterJson import com.surrealdb.kotlin.memory.model.InferMode import com.surrealdb.kotlin.memory.model.InspectResponseJson import com.surrealdb.kotlin.memory.model.MemoryCategory import com.surrealdb.kotlin.memory.model.ProfileResponseJson import com.surrealdb.kotlin.memory.model.QueryMemoryResponseJson import com.surrealdb.kotlin.memory.model.ReflectResponseJson import com.surrealdb.kotlin.memory.model.StateResponseJson import com.surrealdb.kotlin.memory.model.Triple import com.surrealdb.kotlin.memory.model.TurnRole import com.surrealdb.kotlin.memory.model.WhoamiResponse import com.surrealdb.kotlin.memory.ns.AuditNamespace import com.surrealdb.kotlin.memory.ns.DocumentsNamespace import com.surrealdb.kotlin.memory.ns.EntitiesNamespace import com.surrealdb.kotlin.memory.ns.KeysNamespace import com.surrealdb.kotlin.memory.ns.LifecycleNamespace import com.surrealdb.kotlin.memory.ns.MemoryNamespace import com.surrealdb.kotlin.memory.ns.PrincipalsNamespace import com.surrealdb.kotlin.memory.ns.ScopesNamespace import com.surrealdb.kotlin.memory.ns.SessionsNamespace import com.surrealdb.kotlin.memory.ns.TracesNamespace import com.surrealdb.kotlin.memory.ns.enduserBase import io.ktor.client.HttpClient import io.ktor.client.plugins.HttpTimeout import kotlinx.serialization.json.JsonObject import kotlinx.serialization.json.Json import kotlin.time.Duration</ID>
+    <ID>ImportOrdering:CodecTest.kt$import com.surrealdb.kotlin.SurrealClientConfig import com.surrealdb.kotlin.error.SurrealProtocolException import com.surrealdb.kotlin.model.SurrealRpcRequest import kotlin.test.Test import kotlin.test.assertEquals import kotlin.test.assertFailsWith import kotlin.test.assertNotNull import kotlin.test.assertNull import kotlinx.serialization.json.JsonObject import kotlinx.serialization.json.JsonPrimitive import kotlinx.serialization.json.buildJsonObject import kotlinx.serialization.json.jsonObject import kotlinx.serialization.json.jsonPrimitive</ID>
+    <ID>ImportOrdering:ConnectionController.kt$import com.surrealdb.kotlin.SurrealClientConfig import com.surrealdb.kotlin.engine.HttpEngine import com.surrealdb.kotlin.engine.SessionSnapshot import com.surrealdb.kotlin.engine.SurrealConnectionEvent import com.surrealdb.kotlin.engine.SurrealEngine import com.surrealdb.kotlin.engine.SurrealFeature import com.surrealdb.kotlin.engine.WebSocketEngine import com.surrealdb.kotlin.error.SurrealFeatureNotSupportedException import com.surrealdb.kotlin.live.LiveQuerySubscription import io.ktor.client.HttpClient import io.ktor.client.plugins.HttpTimeout import io.ktor.client.plugins.websocket.WebSockets import kotlinx.coroutines.CoroutineScope import kotlinx.coroutines.Dispatchers import kotlinx.coroutines.Job import kotlinx.coroutines.SupervisorJob import kotlinx.coroutines.cancel import kotlinx.coroutines.flow.SharedFlow import kotlinx.coroutines.launch import kotlinx.coroutines.sync.Mutex import kotlinx.coroutines.sync.withLock import kotlin.uuid.ExperimentalUuidApi import kotlin.uuid.Uuid import kotlinx.datetime.Clock import kotlinx.serialization.json.JsonElement</ID>
+    <ID>ImportOrdering:ErrorMappingTest.kt$import com.surrealdb.kotlin.error.SurrealAlreadyExistsException import com.surrealdb.kotlin.error.SurrealAuthenticationException import com.surrealdb.kotlin.error.SurrealErrorKind import com.surrealdb.kotlin.error.SurrealNotFoundException import com.surrealdb.kotlin.error.SurrealQueryException import com.surrealdb.kotlin.error.SurrealRpcException import com.surrealdb.kotlin.model.SurrealRpcError import kotlin.test.Test import kotlin.test.assertEquals import kotlin.test.assertFalse import kotlin.test.assertIs import kotlin.test.assertTrue import kotlinx.serialization.json.Json import kotlinx.serialization.json.JsonPrimitive</ID>
+    <ID>ImportOrdering:Jwt.kt$import kotlin.io.encoding.Base64 import kotlin.io.encoding.ExperimentalEncodingApi import kotlinx.serialization.json.Json import kotlinx.serialization.json.jsonObject import kotlinx.serialization.json.jsonPrimitive import kotlinx.serialization.json.longOrNull</ID>
+    <ID>ImportOrdering:QueryBuilderTest.kt$import kotlinx.serialization.json.JsonElement import kotlinx.serialization.json.JsonObject import kotlinx.serialization.json.JsonPrimitive import kotlinx.serialization.json.buildJsonObject import kotlinx.serialization.json.Json import kotlin.test.Test import kotlin.test.assertEquals import kotlin.test.assertFailsWith import kotlin.test.assertTrue</ID>
+    <ID>ImportOrdering:SurrealClientTest.kt$import com.surrealdb.kotlin.engine.SurrealFeature import com.surrealdb.kotlin.error.SurrealAuthenticationException import com.surrealdb.kotlin.query.awaitAs import com.surrealdb.kotlin.error.SurrealFeatureNotSupportedException import com.surrealdb.kotlin.internal.parseLiveNotification import com.surrealdb.kotlin.model.SurrealRpcResponse import io.ktor.client.HttpClient import io.ktor.client.engine.mock.MockEngine import io.ktor.client.engine.mock.respond import io.ktor.client.request.HttpRequestData import io.ktor.http.ContentType import io.ktor.http.HttpHeaders import io.ktor.http.HttpStatusCode import io.ktor.http.headersOf import kotlin.test.Test import kotlin.test.assertEquals import kotlin.test.assertFailsWith import kotlin.test.assertNotNull import kotlin.test.assertTrue import kotlinx.coroutines.test.runTest import kotlinx.serialization.Serializable import kotlinx.serialization.json.Json import kotlinx.serialization.json.JsonObject import kotlinx.serialization.json.JsonPrimitive import kotlinx.serialization.json.buildJsonObject import kotlinx.serialization.json.jsonArray import kotlinx.serialization.json.jsonObject import kotlinx.serialization.json.jsonPrimitive</ID>
+    <ID>ImportOrdering:SurrealIosIntegrationTest.kt$import kotlin.test.Test import kotlin.test.assertTrue import kotlinx.cinterop.toKString import kotlinx.coroutines.runBlocking import kotlinx.serialization.json.JsonPrimitive import kotlinx.serialization.json.buildJsonObject import platform.posix.getenv</ID>
+    <ID>ImportOrdering:SurrealJvmIntegrationTest.kt$import com.surrealdb.kotlin.engine.SurrealConnectionEvent import com.surrealdb.kotlin.engine.SurrealFeature import com.surrealdb.kotlin.query.RecordId import com.surrealdb.kotlin.query.RecordIdRange import com.surrealdb.kotlin.query.Table import kotlinx.coroutines.flow.firstOrNull import com.surrealdb.kotlin.error.SurrealAuthenticationException import com.surrealdb.kotlin.error.SurrealRpcException import kotlinx.coroutines.coroutineScope import kotlinx.coroutines.delay import kotlinx.coroutines.launch import kotlinx.coroutines.runBlocking import kotlinx.coroutines.withTimeout import kotlinx.coroutines.withTimeoutOrNull import kotlinx.coroutines.flow.first import kotlinx.serialization.json.JsonArray import kotlinx.serialization.json.JsonPrimitive import kotlinx.serialization.json.buildJsonArray import kotlinx.serialization.json.buildJsonObject import kotlinx.serialization.json.jsonArray import kotlinx.serialization.json.jsonObject import kotlinx.serialization.json.jsonPrimitive import org.junit.jupiter.api.Assertions.assertEquals import org.junit.jupiter.api.Assertions.assertNotNull import org.junit.jupiter.api.Assertions.assertTrue import org.junit.jupiter.api.Assumptions.assumeTrue import org.junit.jupiter.api.Test</ID>
+    <ID>ImportOrdering:TokenRenewalTest.kt$import com.surrealdb.kotlin.engine.SurrealConnectionEvent import io.ktor.client.HttpClient import io.ktor.client.engine.mock.MockEngine import io.ktor.client.engine.mock.respond import io.ktor.http.ContentType import io.ktor.http.HttpHeaders import io.ktor.http.HttpStatusCode import io.ktor.http.content.OutgoingContent import io.ktor.http.headersOf import kotlin.io.encoding.Base64 import kotlin.io.encoding.ExperimentalEncodingApi import kotlin.test.Test import kotlin.test.assertEquals import kotlinx.coroutines.CompletableDeferred import kotlinx.coroutines.Dispatchers import kotlinx.coroutines.delay import kotlinx.coroutines.flow.first import kotlinx.coroutines.test.runTest import kotlinx.coroutines.withContext import kotlinx.coroutines.withTimeout import kotlinx.serialization.json.Json import kotlinx.serialization.json.JsonObject import kotlinx.serialization.json.JsonPrimitive import kotlinx.serialization.json.buildJsonObject import kotlinx.serialization.json.jsonArray import kotlinx.serialization.json.jsonObject import kotlinx.serialization.json.jsonPrimitive</ID>
+    <ID>ImportOrdering:WebSocketEngine.kt$import com.surrealdb.kotlin.SurrealClientConfig import com.surrealdb.kotlin.error.SurrealProtocolException import com.surrealdb.kotlin.error.SurrealTransportException import com.surrealdb.kotlin.internal.SurrealCodec import com.surrealdb.kotlin.internal.deriveWsEndpoint import com.surrealdb.kotlin.internal.parseLiveNotification import com.surrealdb.kotlin.live.LiveQuerySubscription import com.surrealdb.kotlin.model.SurrealLiveNotification import com.surrealdb.kotlin.model.SurrealRpcRequest import com.surrealdb.kotlin.model.SurrealRpcResponse import io.ktor.client.HttpClient import io.ktor.client.plugins.websocket.DefaultClientWebSocketSession import io.ktor.client.plugins.websocket.webSocketSession import io.ktor.websocket.CloseReason import io.ktor.websocket.Frame import io.ktor.websocket.close import io.ktor.websocket.readText import io.ktor.websocket.send import kotlin.concurrent.Volatile import kotlinx.coroutines.CancellationException import kotlinx.coroutines.CompletableDeferred import kotlinx.coroutines.CoroutineScope import kotlinx.coroutines.Job import kotlinx.coroutines.NonCancellable import kotlinx.coroutines.channels.Channel import kotlinx.coroutines.delay import kotlinx.coroutines.flow.receiveAsFlow import kotlinx.coroutines.launch import kotlinx.coroutines.sync.Mutex import kotlinx.coroutines.sync.withLock import kotlinx.coroutines.withContext import kotlinx.coroutines.withTimeout import kotlinx.serialization.json.JsonNull import kotlinx.serialization.json.JsonPrimitive import kotlinx.serialization.json.jsonPrimitive</ID>
+    <ID>Indentation:SurrealJvmIntegrationTest.kt$SurrealJvmIntegrationTest$ </ID>
+    <ID>LongMethod:SurrealJvmIntegrationTest.kt$SurrealJvmIntegrationTest$@Test fun `runs full rpc and live integration flow`(): Unit</ID>
+    <ID>LongParameterList:AgentMemory.kt$AgentMemory$( message: String, sessionId: String? = null, scopes: List&lt;List&lt;String>>? = null, model: String? = null, bypassCache: Boolean = false, onBehalfOf: String? = null, )</ID>
+    <ID>LongParameterList:AgentMemory.kt$AgentMemory$( principal: String? = null, key: String? = null, kind: String? = null, since: String? = null, until: String? = null, limit: Int? = null, onBehalfOf: String? = null, )</ID>
+    <ID>LongParameterList:AgentMemory.kt$AgentMemory$( public val contextId: String, apiKey: String, endpoint: String, timeout: Duration = DEFAULT_TIMEOUT, maxRetries: Int = DEFAULT_MAX_RETRIES, httpClient: HttpClient? = null, json: Json = defaultAgentMemoryJson, )</ID>
+    <ID>LongParameterList:AgentMemory.kt$AgentMemory$( query: String, k: Int? = null, labels: List&lt;String>? = null, lens: List&lt;List&lt;String>>? = null, scopeView: String? = null, onBehalfOf: String? = null, )</ID>
+    <ID>LongParameterList:AgentMemory.kt$AgentMemory$( query: String, k: Int? = null, mode: String? = null, sessionId: String? = null, include: List&lt;String>? = null, labels: List&lt;String>? = null, lens: List&lt;List&lt;String>>? = null, scopeView: String? = null, source: String? = null, asOf: String? = null, atInstant: String? = null, validFrom: String? = null, validUntil: String? = null, location: GeoFilterJson? = null, onBehalfOf: String? = null, )</ID>
+    <ID>LongParameterList:AgentMemory.kt$AgentMemory$( ref: String, asOf: String? = null, atInstant: String? = null, validFrom: String? = null, validUntil: String? = null, onBehalfOf: String? = null, )</ID>
+    <ID>LongParameterList:AgentMemory.kt$AgentMemory$( text: String? = null, infer: InferMode? = null, role: TurnRole? = null, memoryCategory: MemoryCategory? = null, triples: List&lt;Triple>? = null, labels: List&lt;String>? = null, scopes: List&lt;List&lt;String>>? = null, sessionId: String? = null, onBehalfOf: String? = null, )</ID>
+    <ID>LongParameterList:AgentMemoryException.kt$AgentMemoryException$( public val status: Int, public val title: String, public val detail: String? = null, public val typeUri: String? = null, public val instance: String? = null, public val extensions: Map&lt;String, JsonElement> = emptyMap(), cause: Throwable? = null, )</ID>
+    <ID>LongParameterList:AgentMemoryException.kt$AgentMemoryRateLimitException$( status: Int, title: String, detail: String? = null, typeUri: String? = null, instance: String? = null, extensions: Map&lt;String, JsonElement> = emptyMap(), public val retryAfter: Duration? = null, )</ID>
+    <ID>LongParameterList:AgentMemoryException.kt$AgentMemoryServerException$( status: Int, title: String, detail: String? = null, typeUri: String? = null, instance: String? = null, extensions: Map&lt;String, JsonElement> = emptyMap(), cause: Throwable? = null, )</ID>
+    <ID>LongParameterList:AgentMemoryTransport.kt$AgentMemoryTransport$( method: HttpMethod, path: String, params: Map&lt;String, Any?> = emptyMap(), jsonBody: JsonElement? = null, multipart: MultiPartFormDataContent? = null, extraHeaders: Map&lt;String, String> = emptyMap(), )</ID>
+    <ID>LongParameterList:AgentMemoryTransport.kt$AgentMemoryTransport$( method: HttpMethod, path: String, params: Map&lt;String, Any?>, jsonBody: JsonElement?, multipart: MultiPartFormDataContent?, extraHeaders: Map&lt;String, String> = emptyMap(), )</ID>
+    <ID>LongParameterList:AgentMemoryTransport.kt$AgentMemoryTransport$( path: String, file: ByteArray, filename: String, mimeType: String?, fields: Map&lt;String, String>, headers: Map&lt;String, String> = emptyMap(), )</ID>
+    <ID>LongParameterList:Documents.kt$( query: String, mode: QueryMode?, k: Int?, threshold: Double?, vectorWeight: Double?, rrfK: Double?, graphAlpha: Double?, graphEdges: List&lt;GraphEdgeKind>?, graphDepth: Int?, expandGraph: Boolean?, decomposeQuery: Boolean?, useHyde: Boolean?, useReranker: Boolean?, filter: QueryFilter?, location: DocGeoFilterJson?, transport: AgentMemoryTransport, )</ID>
+    <ID>LongParameterList:Documents.kt$DocumentsNamespace$( documentId: String, file: ByteArray, filename: String, contentType: String? = null, title: String? = null, source: String? = null, scopes: List&lt;List&lt;String>>? = null, onBehalfOf: String? = null, )</ID>
+    <ID>LongParameterList:Documents.kt$DocumentsNamespace$( file: ByteArray, filename: String, contentType: String? = null, title: String? = null, source: String? = null, scopes: List&lt;List&lt;String>>? = null, onBehalfOf: String? = null, )</ID>
+    <ID>LongParameterList:Documents.kt$DocumentsNamespace$( query: String, mode: QueryMode? = null, k: Int? = null, threshold: Double? = null, vectorWeight: Double? = null, rrfK: Double? = null, graphAlpha: Double? = null, graphEdges: List&lt;GraphEdgeKind>? = null, graphDepth: Int? = null, expandGraph: Boolean? = null, decomposeQuery: Boolean? = null, useHyde: Boolean? = null, useReranker: Boolean? = null, filter: QueryFilter? = null, location: DocGeoFilterJson? = null, onBehalfOf: String? = null, )</ID>
+    <ID>LongParameterList:Documents.kt$KeywordsNamespace$( q: String? = null, minDocumentCount: Int? = null, sort: String? = null, page: Int? = null, pageSize: Int? = null, onBehalfOf: String? = null, )</ID>
+    <ID>LongParameterList:Governance.kt$AuditNamespace$( principal: String? = null, key: String? = null, kind: String? = null, since: String? = null, until: String? = null, limit: Int? = null, onBehalfOf: String? = null, )</ID>
+    <ID>LongParameterList:Memory.kt$MemoryNamespace$( message: String, sessionId: String? = null, scopes: List&lt;List&lt;String>>? = null, labels: List&lt;String>? = null, model: String? = null, bypassCache: Boolean = false, onBehalfOf: String? = null, )</ID>
+    <ID>LongParameterList:Memory.kt$MemoryNamespace$( messages: List&lt;BatchMessage>, extract: BatchExtractionMode? = null, infer: InferMode? = null, labels: List&lt;String>? = null, scopes: List&lt;List&lt;String>>? = null, sessionId: String? = null, onBehalfOf: String? = null, )</ID>
+    <ID>LongParameterList:Memory.kt$MemoryNamespace$( query: String, k: Int? = null, labels: List&lt;String>? = null, lens: List&lt;List&lt;String>>? = null, scopeView: String? = null, onBehalfOf: String? = null, )</ID>
+    <ID>LongParameterList:Memory.kt$MemoryNamespace$( query: String, k: Int? = null, mode: String? = null, sessionId: String? = null, include: List&lt;String>? = null, labels: List&lt;String>? = null, lens: List&lt;List&lt;String>>? = null, scopeView: String? = null, source: String? = null, asOf: String? = null, atInstant: String? = null, validFrom: String? = null, validUntil: String? = null, location: GeoFilterJson? = null, onBehalfOf: String? = null, )</ID>
+    <ID>LongParameterList:Memory.kt$MemoryNamespace$( ref: String, asOf: String? = null, atInstant: String? = null, validFrom: String? = null, validUntil: String? = null, onBehalfOf: String? = null, )</ID>
+    <ID>LongParameterList:Memory.kt$MemoryNamespace$( text: String? = null, infer: InferMode? = null, role: TurnRole? = null, memoryCategory: MemoryCategory? = null, triples: List&lt;Triple>? = null, labels: List&lt;String>? = null, scopes: List&lt;List&lt;String>>? = null, sessionId: String? = null, onBehalfOf: String? = null, )</ID>
+    <ID>LongParameterList:SelectQuery.kt$SelectQuery$( @PublishedApi internal val dispatcher: QueryDispatcher, private val what: Any, private val selection: Selection = Selection.All, private val fields: List&lt;String> = emptyList(), private val start: Int? = null, private val limit: Int? = null, private val cond: Expr? = null, private val fetchFields: List&lt;String> = emptyList(), private val timeoutSeconds: Double? = null, private val versionAt: String? = null, )</ID>
+    <ID>LongParameterList:SelectQuery.kt$SelectQuery$( selection: Selection = this.selection, fields: List&lt;String> = this.fields, start: Int? = this.start, limit: Int? = this.limit, cond: Expr? = this.cond, fetchFields: List&lt;String> = this.fetchFields, timeoutSeconds: Double? = this.timeoutSeconds, versionAt: String? = this.versionAt, )</ID>
+    <ID>LongParameterList:Sessions.kt$AgentMemorySession$( text: String? = null, infer: InferMode? = null, role: TurnRole? = null, memoryCategory: MemoryCategory? = null, triples: List&lt;Triple>? = null, labels: List&lt;String>? = null, onBehalfOf: String? = null, )</ID>
+    <ID>LoopWithTooManyJumpStatements:AgentMemoryTransport.kt$AgentMemoryTransport$while</ID>
+    <ID>MagicNumber:AgentMemoryException.kt$400</ID>
+    <ID>MagicNumber:AgentMemoryException.kt$401</ID>
+    <ID>MagicNumber:AgentMemoryException.kt$403</ID>
+    <ID>MagicNumber:AgentMemoryException.kt$404</ID>
+    <ID>MagicNumber:AgentMemoryException.kt$422</ID>
+    <ID>MagicNumber:AgentMemoryException.kt$429</ID>
+    <ID>MagicNumber:AgentMemoryException.kt$500</ID>
+    <ID>MagicNumber:AgentMemoryTransport.kt$0xFF</ID>
+    <ID>MagicNumber:AgentMemoryTransport.kt$200</ID>
+    <ID>MagicNumber:AgentMemoryTransport.kt$299</ID>
+    <ID>MagicNumber:AgentMemoryTransport.kt$4</ID>
+    <ID>MagicNumber:AgentMemoryTransport.kt$AgentMemoryTransport$400</ID>
+    <ID>MagicNumber:ConnectionController.kt$ConnectionController$30_000</ID>
+    <ID>MagicNumber:Jwt.kt$1000</ID>
+    <ID>MagicNumber:Jwt.kt$3</ID>
+    <ID>MagicNumber:Jwt.kt$4</ID>
+    <ID>MagicNumber:Retry.kt$500</ID>
+    <ID>MagicNumber:Utils.kt$16</ID>
+    <ID>MatchingDeclarationName:Codec.kt$SurrealCodec</ID>
+    <ID>MatchingDeclarationName:Entities.kt$EntitiesNamespace</ID>
+    <ID>MatchingDeclarationName:Keys.kt$KeysNamespace</ID>
+    <ID>MatchingDeclarationName:Lifecycle.kt$LifecycleNamespace</ID>
+    <ID>MatchingDeclarationName:SurrealAuth.kt$SurrealAuthInput</ID>
+    <ID>MatchingDeclarationName:Traces.kt$TracesNamespace</ID>
+    <ID>MatchingDeclarationName:Transaction.kt$SurrealTransaction : SurrealQueryable</ID>
+    <ID>MaxLineLength:AgentMemoryParityTest.kt$AgentMemoryParityTest$val s = AgentMemory("acme", "sk", "https://api.memory.dev", httpClient = jsonEngine("""{"status":"ok"}""", recorded))</ID>
+    <ID>MaxLineLength:AgentMemoryPlacementTest.kt$AgentMemoryPlacementTest$assertEquals("https://api.memory.dev/api/v1/ctx/inspect?ref=entity%3APerson%2Ftobie", rec.single().url.toString())</ID>
+    <ID>MaxLineLength:AgentMemoryPlacementTest.kt$AgentMemoryPlacementTest$val body = """{"rows":[{"createdAt":"now","kind":"query","traceId":"t1","cost":0.1,"latencyMs":12,"rowsTouched":3}]}"""</ID>
+    <ID>MaxLineLength:AgentMemoryTransportTest.kt$AgentMemoryTransportTest$"""{"contentHash":"h","createdAt":"now","id":"doc:abc","mimeType":"application/pdf","sizeBytes":1,"source":"src","status":"ready","title":"t","updatedAt":"now","version":1}"""</ID>
+    <ID>MaxLineLength:ConnectionController.kt$ConnectionController$val merged = if (snap.variables.isEmpty()) vars else kotlinx.serialization.json.JsonObject(snap.variables + vars.orEmpty())</ID>
+    <ID>MaxLineLength:Documents.kt$put("scopes", buildJsonArray { clauses.forEach { clause -> add(buildJsonArray { clause.forEach { add(it) } }) } })</ID>
+    <ID>MaxLineLength:Documents.kt$return if (metadata.isEmpty()) emptyMap() else mapOf("metadata" to json.encodeToString(JsonObject.serializer(), metadata))</ID>
+    <ID>MaxLineLength:Memory.kt$MemoryNamespace$put("messages", buildJsonArray { messages.forEach { add(transport.json.encodeToJsonElement(BatchMessage.serializer(), it)) } })</ID>
+    <ID>MaxLineLength:Memory.kt$MemoryNamespace$put("triples", buildJsonArray { list.forEach { add(transport.json.encodeToJsonElement(Triple.serializer(), it)) } })</ID>
+    <ID>MaxLineLength:QueryBuilderTest.kt$QueryBuilderTest$assertTrue(DeleteQuery(dispatcher, RecordId("person", "a")).compile().surql.startsWith("DELETE ONLY type::record("))</ID>
+    <ID>MaxLineLength:QueryBuilderTest.kt$QueryBuilderTest$assertTrue(InsertQuery(dispatcher, Table("my-table`x"), JsonPrimitive(1)).compile().surql.startsWith("INSERT INTO `my-table\\`x` $"))</ID>
+    <ID>MaxLineLength:QueryBuilderTest.kt$QueryBuilderTest$assertTrue(JsonPrimitive("person:1") in SelectQuery(dispatcher, RecordId("person", 1)).compile().bindings.values)</ID>
+    <ID>MaxLineLength:QueryBuilderTest.kt$QueryBuilderTest$assertTrue(JsonPrimitive("person:`1`") in SelectQuery(dispatcher, RecordId("person", "1")).compile().bindings.values)</ID>
+    <ID>MaxLineLength:SelectQuery.kt$SelectQuery$*</ID>
+    <ID>MaxLineLength:SurqlTest.kt$SurqlTest$assertEquals("SELECT * FROM user:1..5", BoundQuery().appendLiteral("SELECT * FROM ").appendValue(RecordIdRange("user", 1, 5)).surql)</ID>
+    <ID>MaxLineLength:SurrealJvmIntegrationTest.kt$SurrealJvmIntegrationTest$assertEquals(3, client.update(Table("target")).content(buildJsonObject { put("n", JsonPrimitive(3)) }).await().jsonArray.size)</ID>
+    <ID>MaxLineLength:SurrealJvmIntegrationTest.kt$SurrealJvmIntegrationTest$client.create(RecordId("target", "a`b\\c")).content(buildJsonObject { put("key", JsonPrimitive("escaped")) }).await()</ID>
+    <ID>MaxLineLength:SurrealJvmIntegrationTest.kt$SurrealJvmIntegrationTest$val result = a.query("RETURN [session::ns(), session::db(), \$who]").jsonArray[0].jsonObject["result"]</ID>
+    <ID>MaxLineLength:SurrealJvmIntegrationTest.kt$SurrealJvmIntegrationTest$val result = b.query("RETURN [session::ns(), session::db(), \$who]").jsonArray[0].jsonObject["result"]</ID>
+    <ID>MaxLineLength:SurrealSession.kt$SurrealSession$override</ID>
+    <ID>MaxLineLength:TokenRenewalTest.kt$TokenRenewalTest$private</ID>
+    <ID>MaxLineLength:Value.kt$RecordIdRange$"${escapeIdent(table)}:${start?.let(::keyText).orEmpty()}${if (includeEnd) "..=" else ".."}${end?.let(::keyText).orEmpty()}"</ID>
+    <ID>MaximumLineLength:AgentMemoryParityTest.kt$AgentMemoryParityTest$ </ID>
+    <ID>MaximumLineLength:AgentMemoryPlacementTest.kt$AgentMemoryPlacementTest$ </ID>
+    <ID>MaximumLineLength:AgentMemoryTransportTest.kt$AgentMemoryTransportTest$ </ID>
+    <ID>MaximumLineLength:ConnectionController.kt$ConnectionController$ </ID>
+    <ID>MaximumLineLength:Documents.kt$ </ID>
+    <ID>MaximumLineLength:Memory.kt$MemoryNamespace$ </ID>
+    <ID>MaximumLineLength:QueryBuilderTest.kt$QueryBuilderTest$ </ID>
+    <ID>MaximumLineLength:SurqlTest.kt$SurqlTest$ </ID>
+    <ID>MaximumLineLength:SurrealJvmIntegrationTest.kt$SurrealJvmIntegrationTest$ </ID>
+    <ID>MaximumLineLength:SurrealSession.kt$SurrealSession$ </ID>
+    <ID>MaximumLineLength:TokenRenewalTest.kt$TokenRenewalTest$ </ID>
+    <ID>MaximumLineLength:Value.kt$RecordIdRange$ </ID>
+    <ID>MultiLineIfElse:RunQuery.kt$RunQuery$require(VERSION_REGEX.matches(version)) { "Invalid function version: '$version'" }</ID>
+    <ID>MultiLineIfElse:SurrealJvmIntegrationTest.kt$SurrealJvmIntegrationTest$failure is SurrealAuthenticationException</ID>
+    <ID>MultiLineIfElse:SurrealJvmIntegrationTest.kt$SurrealJvmIntegrationTest$failure is SurrealRpcException &amp;&amp; "Not enough permissions" in failure.message.orEmpty()</ID>
+    <ID>MultiLineIfElse:TokenRenewalTest.kt$TokenRenewalTest$"""{"id":"1","error":{"code":-32000,"message":"refresh refused"}}"""</ID>
+    <ID>MultiLineIfElse:TokenRenewalTest.kt$TokenRenewalTest$"""{"id":"1","result":$result}"""</ID>
+    <ID>MultiLineIfElse:WebSocketEngine.kt$WebSocketEngine$deferred.await()</ID>
+    <ID>MultiLineIfElse:WebSocketEngine.kt$WebSocketEngine$withTimeout(config.requestTimeoutMillis) { deferred.await() }</ID>
+    <ID>NestedBlockDepth:WebSocketEngine.kt$WebSocketEngine$private suspend fun connectLoop()</ID>
+    <ID>NoConsecutiveBlankLines:ConnectionController.kt$ </ID>
+    <ID>NoConsecutiveBlankLines:WebSocketEngine.kt$ </ID>
+    <ID>NoMultipleSpaces:JwtTest.kt$JwtTest$ </ID>
+    <ID>NoMultipleSpaces:ReconnectContextTest.kt$ReconnectContextTest$ </ID>
+    <ID>NoUnusedImports:CreateQuery.kt$com.surrealdb.kotlin.query.CreateQuery.kt</ID>
+    <ID>NoUnusedImports:Expr.kt$com.surrealdb.kotlin.query.Expr.kt</ID>
+    <ID>NoUnusedImports:QueryBuilderTest.kt$com.surrealdb.kotlin.query.QueryBuilderTest.kt</ID>
+    <ID>NoUnusedImports:Surql.kt$com.surrealdb.kotlin.query.Surql.kt</ID>
+    <ID>NoUnusedImports:SurrealSession.kt$com.surrealdb.kotlin.SurrealSession.kt</ID>
+    <ID>ParameterListWrapping:SurrealSession.kt$SurrealSession$(into: com.surrealdb.kotlin.query.Table, data: JsonElement)</ID>
+    <ID>ParameterListWrapping:TokenRenewalTest.kt$TokenRenewalTest$(answer: (method: String, params: List&lt;kotlinx.serialization.json.JsonElement>) -> String?)</ID>
+    <ID>ParameterListWrapping:TokenRenewalTest.kt$TokenRenewalTest$(method: String, params: List&lt;kotlinx.serialization.json.JsonElement>)</ID>
+    <ID>PropertyWrapping:AgentMemoryParityTest.kt$AgentMemoryParityTest$val s = AgentMemory("acme", "sk", "https://api.memory.dev", httpClient = jsonEngine("""{"status":"ok"}""", recorded))</ID>
+    <ID>ReturnCount:AgentMemoryException.kt$private fun parseRetryAfter(headers: Map&lt;String, String>): Duration?</ID>
+    <ID>ReturnCount:AgentMemoryTransport.kt$AgentMemoryTransport$private suspend fun request( method: HttpMethod, path: String, params: Map&lt;String, Any?> = emptyMap(), jsonBody: JsonElement? = null, multipart: MultiPartFormDataContent? = null, extraHeaders: Map&lt;String, String> = emptyMap(), ): JsonElement?</ID>
+    <ID>ReturnCount:LiveNotificationParser.kt$internal fun parseLiveNotification(response: SurrealRpcResponse): SurrealLiveNotification?</ID>
+    <ID>ReturnCount:Retry.kt$internal fun shouldRetry(method: String, status: Int?, attempt: Int, maxRetries: Int): Boolean</ID>
+    <ID>ReturnCount:SurrealErrorKind.kt$private fun JsonElement?.asTag(): Tag?</ID>
+    <ID>SpacingBetweenDeclarationsWithAnnotations:Enums.kt$BatchExtractionMode$WHOLE_CONVERSATION : BatchExtractionMode</ID>
+    <ID>SpacingBetweenDeclarationsWithAnnotations:Enums.kt$DocumentStatus$CHUNKING : DocumentStatus</ID>
+    <ID>SpacingBetweenDeclarationsWithAnnotations:Enums.kt$DocumentStatus$EMBEDDING : DocumentStatus</ID>
+    <ID>SpacingBetweenDeclarationsWithAnnotations:Enums.kt$DocumentStatus$EXTRACTING : DocumentStatus</ID>
+    <ID>SpacingBetweenDeclarationsWithAnnotations:Enums.kt$DocumentStatus$EXTRACTING_NODES : DocumentStatus</ID>
+    <ID>SpacingBetweenDeclarationsWithAnnotations:Enums.kt$DocumentStatus$FAILED : DocumentStatus</ID>
+    <ID>SpacingBetweenDeclarationsWithAnnotations:Enums.kt$DocumentStatus$KEYWORDING : DocumentStatus</ID>
+    <ID>SpacingBetweenDeclarationsWithAnnotations:Enums.kt$DocumentStatus$READY : DocumentStatus</ID>
+    <ID>SpacingBetweenDeclarationsWithAnnotations:Enums.kt$GraphEdgeKind$DOCUMENT_LINK : GraphEdgeKind</ID>
+    <ID>SpacingBetweenDeclarationsWithAnnotations:Enums.kt$GraphEdgeKind$DOCUMENT_SUMMARY : GraphEdgeKind</ID>
+    <ID>SpacingBetweenDeclarationsWithAnnotations:Enums.kt$GraphEdgeKind$HYBRID_GRAPH : GraphEdgeKind</ID>
+    <ID>SpacingBetweenDeclarationsWithAnnotations:Enums.kt$GraphEdgeKind$KEYWORD_COOCCURRENCE : GraphEdgeKind</ID>
+    <ID>SpacingBetweenDeclarationsWithAnnotations:Enums.kt$GraphEdgeKind$SECTION_MATCH : GraphEdgeKind</ID>
+    <ID>SpacingBetweenDeclarationsWithAnnotations:Enums.kt$InferMode$NONE : InferMode</ID>
+    <ID>SpacingBetweenDeclarationsWithAnnotations:Enums.kt$InferMode$PREVIEW : InferMode</ID>
+    <ID>SpacingBetweenDeclarationsWithAnnotations:Enums.kt$InferMode$TRIPLES : InferMode</ID>
+    <ID>SpacingBetweenDeclarationsWithAnnotations:Enums.kt$MemoryCategory$CONTEXT : MemoryCategory</ID>
+    <ID>SpacingBetweenDeclarationsWithAnnotations:Enums.kt$MemoryCategory$KNOWLEDGE : MemoryCategory</ID>
+    <ID>SpacingBetweenDeclarationsWithAnnotations:Enums.kt$QueryKind$FULL_CONTEXT : QueryKind</ID>
+    <ID>SpacingBetweenDeclarationsWithAnnotations:Enums.kt$QueryKind$HYBRID : QueryKind</ID>
+    <ID>SpacingBetweenDeclarationsWithAnnotations:Enums.kt$QueryMode$BM25 : QueryMode</ID>
+    <ID>SpacingBetweenDeclarationsWithAnnotations:Enums.kt$QueryMode$HYBRID_GRAPH : QueryMode</ID>
+    <ID>SpacingBetweenDeclarationsWithAnnotations:Enums.kt$QueryMode$VECTOR : QueryMode</ID>
+    <ID>SpacingBetweenDeclarationsWithAnnotations:Enums.kt$ResultKind$ACTION : ResultKind</ID>
+    <ID>SpacingBetweenDeclarationsWithAnnotations:Enums.kt$ResultKind$CHUNK : ResultKind</ID>
+    <ID>SpacingBetweenDeclarationsWithAnnotations:Enums.kt$ResultKind$ENTITY : ResultKind</ID>
+    <ID>SpacingBetweenDeclarationsWithAnnotations:Enums.kt$ResultKind$MEMORY_CHUNK : ResultKind</ID>
+    <ID>SpacingBetweenDeclarationsWithAnnotations:Enums.kt$ResultKind$SECTION : ResultKind</ID>
+    <ID>SpacingBetweenDeclarationsWithAnnotations:Enums.kt$ResultKind$TURN : ResultKind</ID>
+    <ID>SpacingBetweenDeclarationsWithAnnotations:Enums.kt$Tier$CACHE : Tier</ID>
+    <ID>SpacingBetweenDeclarationsWithAnnotations:Enums.kt$Tier$ESCALATED : Tier</ID>
+    <ID>SpacingBetweenDeclarationsWithAnnotations:Enums.kt$Tier$HYBRID : Tier</ID>
+    <ID>SpacingBetweenDeclarationsWithAnnotations:Enums.kt$TurnRole$ASSISTANT : TurnRole</ID>
+    <ID>SpacingBetweenDeclarationsWithAnnotations:Enums.kt$TurnRole$SYSTEM : TurnRole</ID>
+    <ID>SpacingBetweenDeclarationsWithAnnotations:Enums.kt$TurnRole$TOOL : TurnRole</ID>
+    <ID>SpacingBetweenDeclarationsWithAnnotations:WebSocketEngine.kt$WebSocketEngine$@Volatile private var ready = false</ID>
+    <ID>SpacingBetweenDeclarationsWithAnnotations:WebSocketEngine.kt$WebSocketEngine$@Volatile private var terminated = false</ID>
+    <ID>SpacingBetweenDeclarationsWithComments:SelectQuery.kt$SelectQuery$/** Version cutoff as a SurrealQL datetime literal (e.g. `d'2024-01-01T00:00:00Z'`). */</ID>
+    <ID>SpacingBetweenDeclarationsWithComments:SurrealFeature.kt$SurrealFeature.ExportImport$/** Not advertised yet: import and export are not implemented. */</ID>
+    <ID>SpacingBetweenDeclarationsWithComments:WebSocketEngine.kt$WebSocketEngine$// False after a call that changes the server session, until the next request re-applies it.</ID>
+    <ID>StringTemplate:ConnectionEventsTest.kt$ConnectionEventsTest$${received}</ID>
+    <ID>ThrowsCount:AgentMemoryTransport.kt$AgentMemoryTransport$private suspend fun request( method: HttpMethod, path: String, params: Map&lt;String, Any?> = emptyMap(), jsonBody: JsonElement? = null, multipart: MultiPartFormDataContent? = null, extraHeaders: Map&lt;String, String> = emptyMap(), ): JsonElement?</ID>
+    <ID>ThrowsCount:SurrealSession.kt$SurrealSession$private suspend fun &lt;T> withAutoAuthRetry(allowRetry: Boolean = true, block: suspend () -> T): T</ID>
+    <ID>TooGenericExceptionCaught:AgentMemoryTransport.kt$AgentMemoryTransport$cause: Throwable</ID>
+    <ID>TooGenericExceptionCaught:ConnectionController.kt$ConnectionController$cause: Throwable</ID>
+    <ID>TooGenericExceptionCaught:Transaction.kt$t: Throwable</ID>
+    <ID>TooGenericExceptionCaught:WebSocketEngine.kt$WebSocketEngine$cause: Throwable</ID>
+    <ID>TooManyFunctions:AgentMemory.kt$AgentMemory</ID>
+    <ID>TooManyFunctions:AgentMemoryTransport.kt$AgentMemoryTransport</ID>
+    <ID>TooManyFunctions:AwaitAs.kt$com.surrealdb.kotlin.query.AwaitAs.kt</ID>
+    <ID>TooManyFunctions:ConnectionController.kt$ConnectionController : AutoCloseable</ID>
+    <ID>TooManyFunctions:Expr.kt$com.surrealdb.kotlin.query.Expr.kt</ID>
+    <ID>TooManyFunctions:Memory.kt$MemoryNamespace</ID>
+    <ID>TooManyFunctions:RpcEngine.kt$RpcEngine : SurrealEngine</ID>
+    <ID>TooManyFunctions:SelectQuery.kt$SelectQuery</ID>
+    <ID>TooManyFunctions:SurrealErrorKind.kt$com.surrealdb.kotlin.error.SurrealErrorKind.kt</ID>
+    <ID>TooManyFunctions:SurrealProtocol.kt$SurrealProtocol</ID>
+    <ID>TooManyFunctions:SurrealQueryable.kt$QueryableImpl : SurrealQueryable</ID>
+    <ID>TooManyFunctions:SurrealQueryable.kt$SurrealQueryable</ID>
+    <ID>TooManyFunctions:SurrealSession.kt$SurrealSession : SurrealQueryable</ID>
+    <ID>TooManyFunctions:Transaction.kt$SurrealTransaction : SurrealQueryable</ID>
+    <ID>TooManyFunctions:WebSocketEngine.kt$WebSocketEngine : RpcEngine</ID>
+    <ID>Wrapping:DeleteQuery.kt$DeleteQuery$;</ID>
+    <ID>Wrapping:Expr.kt$Expr.And$;</ID>
+    <ID>Wrapping:Expr.kt$Expr.Or$;</ID>
+    <ID>Wrapping:Governance.kt$ScopesNamespace$(</ID>
+    <ID>Wrapping:Governance.kt$ScopesNamespace$("grants", buildJsonObject { grants.forEach { (verb, patterns) -> put(verb, buildJsonArray { patterns.forEach { add(it) } }) } })</ID>
+    <ID>Wrapping:Memory.kt$MemoryNamespace$add(transport.json.encodeToJsonElement(BatchMessage.serializer(), it))</ID>
+    <ID>Wrapping:Memory.kt$MemoryNamespace$messages.forEach { add(transport.json.encodeToJsonElement(BatchMessage.serializer(), it)) }</ID>
+    <ID>Wrapping:MergeQuery.kt$MergeQuery$;</ID>
+    <ID>Wrapping:PatchQuery.kt$PatchQuery$;</ID>
+    <ID>Wrapping:RpcEngine.kt$RpcEngine$(</ID>
+    <ID>Wrapping:SelectQuery.kt$SelectQuery$;</ID>
+    <ID>Wrapping:SurqlTest.kt$SurqlTest$;</ID>
+    <ID>Wrapping:SurrealJvmIntegrationTest.kt$SurrealJvmIntegrationTest$(</ID>
+    <ID>Wrapping:SurrealJvmIntegrationTest.kt$SurrealJvmIntegrationTest$;</ID>
+    <ID>Wrapping:SurrealJvmIntegrationTest.kt$SurrealJvmIntegrationTest$put("n", JsonPrimitive(3))</ID>
+    <ID>Wrapping:UpdateQuery.kt$UpdateQuery$;</ID>
+    <ID>Wrapping:UpsertQuery.kt$UpsertQuery$;</ID>
+  </CurrentIssues>
+</SmellBaseline>

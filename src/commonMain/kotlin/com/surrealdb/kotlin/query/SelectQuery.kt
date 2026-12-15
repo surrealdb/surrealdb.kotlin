@@ -56,8 +56,8 @@ public class SelectQuery internal constructor(
             Selection.Fields -> q.appendLiteral(" " + fields.joinToString(", "))
             Selection.Value -> q.appendLiteral(" VALUE " + fields.first())
         }
-        q.appendLiteral(" FROM ONLY ")
-        q.appendValue(what)
+        q.appendLiteral(" FROM ")
+        q.appendTarget(what)
         cond?.let { q.appendLiteral(" WHERE "); it.compile(q) }
         start?.let { q.appendLiteral(" START "); q.bind(JsonPrimitive(it)) }
         limit?.let { q.appendLiteral(" LIMIT "); q.bind(JsonPrimitive(it)) }

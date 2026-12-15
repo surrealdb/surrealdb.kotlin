@@ -127,19 +127,18 @@ public open class SurrealSession internal constructor(
 
     public suspend fun resetResult(): Result<JsonElement> = runCatching { reset() }
 
+    /** Set a session variable. It is kept client-side and sent with each query of this session. */
     public suspend fun `let`(key: String, value: JsonElement): JsonElement {
-        val result = withAutoAuthRetry { controller.set(sessionId, key, value) }
         controller.update(sessionId) { variables[key] = value }
-        return result
+        return kotlinx.serialization.json.JsonNull
     }
 
     public suspend fun letResult(key: String, value: JsonElement): Result<JsonElement> =
         runCatching { `let`(key, value) }
 
     public suspend fun unset(key: String): JsonElement {
-        val result = withAutoAuthRetry { controller.unset(sessionId, key) }
         controller.update(sessionId) { variables.remove(key) }
-        return result
+        return kotlinx.serialization.json.JsonNull
     }
 
     public suspend fun unsetResult(key: String): Result<JsonElement> = runCatching { unset(key) }
@@ -218,17 +217,23 @@ public open class SurrealSession internal constructor(
         }
     }
 
+    // Exchanges the token pair over the `refresh` RPC (SurrealDB 3.0+), which spends the old
+    // refresh token. A failure propagates, so the renewal job reports it as an Error event.
     private suspend fun renewToken() {
-        var refresh: String? = null
-        controller.update(sessionId) { refresh = refreshToken }
-        val rt = refresh ?: return
-
-        // SurrealDB v2 refresh-token RPC: { rt: <refresh_token> } via signin
-        val params = kotlinx.serialization.json.buildJsonObject {
-            put("rt", kotlinx.serialization.json.JsonPrimitive(rt))
+        var pair: JsonObject? = null
+        controller.update(sessionId) {
+            val access = accessToken
+            val refresh = refreshToken
+            if (access != null && refresh != null) {
+                pair = kotlinx.serialization.json.buildJsonObject {
+                    put("access", kotlinx.serialization.json.JsonPrimitive(access))
+                    put("refresh", kotlinx.serialization.json.JsonPrimitive(refresh))
+                }
+            }
         }
-        val result = runCatching { controller.signin(sessionId, params) }.getOrNull() ?: return
-        val tokens = extractTokens(result) ?: return
+        val result = controller.refresh(sessionId, pair ?: return)
+        val tokens = extractTokens(result)
+            ?: throw com.surrealdb.kotlin.error.SurrealProtocolException("refresh did not return a token (got $result)")
         controller.update(sessionId) {
             accessToken = tokens.access
             tokens.refresh?.let { refreshToken = it }

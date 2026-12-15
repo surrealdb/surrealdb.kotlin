@@ -97,32 +97,40 @@ internal class ConnectionController(
         engine.use(namespace, database, snapshot(sessionId))
 
     suspend fun signup(sessionId: String, params: kotlinx.serialization.json.JsonObject): JsonElement =
-        engine.signup(params, snapshot(sessionId))
+        engine.signup(params, withoutToken(sessionId))
 
     suspend fun signin(sessionId: String, params: kotlinx.serialization.json.JsonObject): JsonElement =
-        engine.signin(params, snapshot(sessionId))
+        engine.signin(params, withoutToken(sessionId))
 
     suspend fun authenticate(sessionId: String, token: String): JsonElement =
-        engine.authenticate(token, snapshot(sessionId))
+        engine.authenticate(token, withoutToken(sessionId))
+
+    suspend fun refresh(sessionId: String, tokens: kotlinx.serialization.json.JsonObject): JsonElement =
+        engine.refresh(tokens, snapshot(sessionId))
 
     suspend fun invalidate(sessionId: String): JsonElement =
-        engine.invalidate(snapshot(sessionId))
+        engine.invalidate(withoutToken(sessionId))
 
     suspend fun reset(sessionId: String): JsonElement =
-        engine.reset(snapshot(sessionId))
+        engine.reset(withoutToken(sessionId))
 
-    suspend fun set(sessionId: String, name: String, value: JsonElement): JsonElement =
-        engine.set(name, value, snapshot(sessionId))
-
-    suspend fun unset(sessionId: String, name: String): JsonElement =
-        engine.unset(name, snapshot(sessionId))
+    // The calls above replace or clear the session's auth, so its token is not sent with them. A
+    // token the server now rejects (it expired, or the server restarted) would otherwise fail
+    // them too: HTTP answers 401, and the WebSocket re-authenticates with it first.
+    private suspend fun withoutToken(sessionId: String): SessionSnapshot = snapshot(sessionId).copy(token = null)
 
     suspend fun query(
         sessionId: String,
         sql: String,
         vars: kotlinx.serialization.json.JsonObject?,
         txn: String? = null,
-    ): JsonElement = engine.query(sql, vars, snapshot(sessionId), txn)
+    ): JsonElement {
+        val snap = snapshot(sessionId)
+        // Session variables live here, not on the server: an HTTP request runs in a fresh server
+        // session, and over WebSocket every SDK session shares one. A query's own vars win.
+        val merged = if (snap.variables.isEmpty()) vars else kotlinx.serialization.json.JsonObject(snap.variables + vars.orEmpty())
+        return engine.query(sql, merged, snap, txn)
+    }
 
     // ── Client-side transactions ─────────────────────────────────────────────
 
@@ -192,7 +200,13 @@ internal class ConnectionController(
             val delayMs = (fireAt - now).coerceAtLeast(0)
             s.renewalJob = scope.launch {
                 kotlinx.coroutines.delay(delayMs)
-                runCatching { onRenew() }
+                try {
+                    onRenew()
+                } catch (cause: kotlinx.coroutines.CancellationException) {
+                    throw cause
+                } catch (cause: Throwable) {
+                    engine.publishEvent(SurrealConnectionEvent.Error(cause))
+                }
             }
         }
     }
@@ -212,9 +226,11 @@ internal class ConnectionController(
     private fun defaultHttpClient(config: SurrealClientConfig): HttpClient = HttpClient {
         install(WebSockets)
         install(HttpTimeout) {
-            requestTimeoutMillis = config.requestTimeoutMillis
-            connectTimeoutMillis = config.requestTimeoutMillis
-            socketTimeoutMillis = config.requestTimeoutMillis
+            // 0 means no limit; HttpTimeout would otherwise fall back to the engine's own default.
+            val limit = config.requestTimeoutMillis.takeIf { it > 0 }
+            requestTimeoutMillis = limit ?: HttpTimeout.INFINITE_TIMEOUT_MS
+            socketTimeoutMillis = limit ?: HttpTimeout.INFINITE_TIMEOUT_MS
+            connectTimeoutMillis = limit ?: 30_000
         }
         expectSuccess = false
     }

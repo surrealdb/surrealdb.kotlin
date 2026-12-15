@@ -18,8 +18,8 @@ public class UpsertQuery internal constructor(
 
     public fun compile(): BoundQuery {
         val q = BoundQuery()
-        q.appendLiteral("UPSERT ONLY ")
-        q.appendValue(what)
+        q.appendLiteral("UPSERT ")
+        q.appendTarget(what)
         data?.let {
             q.appendLiteral(" CONTENT ")
             q.bind(it)

@@ -17,8 +17,7 @@ public class EntitiesNamespace internal constructor(
 
     public suspend fun list(type: String? = null, onBehalfOf: String? = null): List<EntityDetailJson> {
         val body = transport.get(base, mapOf("type" to type), onBehalfOfHeader(onBehalfOf)) ?: return emptyList()
-        return transport.json
-            .decodeFromJsonElement(EntityListResponseJson.serializer(), body)
+        return transport.decode(EntityListResponseJson.serializer(), body)
             .entities
     }
 
@@ -27,7 +26,7 @@ public class EntitiesNamespace internal constructor(
             "$base/${quotePath(type)}/${quotePath(name)}",
             headers = onBehalfOfHeader(onBehalfOf),
         )
-        return transport.json.decodeFromJsonElement(EntityResponseJson.serializer(), body!!)
+        return transport.decode(EntityResponseJson.serializer(), body)
     }
 
     public suspend fun history(
@@ -40,8 +39,7 @@ public class EntitiesNamespace internal constructor(
             "$base/${quotePath(type)}/${quotePath(name)}/history/${quotePath(key)}",
             headers = onBehalfOfHeader(onBehalfOf),
         ) ?: return emptyList()
-        return transport.json
-            .decodeFromJsonElement(EntityHistoryResponseJson.serializer(), body)
+        return transport.decode(EntityHistoryResponseJson.serializer(), body)
             .history
     }
 

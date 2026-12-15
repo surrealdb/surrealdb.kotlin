@@ -158,8 +158,7 @@ class SurrealClientTest {
         val engine = MockEngine { respond("{}", HttpStatusCode.OK) }
         val client = testClient(engine = engine)
 
-        assertTrue(SurrealFeature.ExportImport in client.features)
-        assertTrue(SurrealFeature.LiveQueries !in client.features)
+        assertTrue(client.features.isEmpty())
         assertEquals(false, client.supports(SurrealFeature.LiveQueries))
 
         assertFailsWith<SurrealFeatureNotSupportedException> {

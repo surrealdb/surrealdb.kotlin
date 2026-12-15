@@ -17,8 +17,8 @@ public class MergeQuery internal constructor(
 
     public fun compile(): BoundQuery {
         val q = BoundQuery()
-        q.appendLiteral("UPDATE ONLY ")
-        q.appendValue(what)
+        q.appendLiteral("UPDATE ")
+        q.appendTarget(what)
         q.appendLiteral(" MERGE ")
         if (data is JsonElement) q.bind(data) else q.appendValue(data)
         cond?.let { q.appendLiteral(" WHERE "); it.compile(q) }

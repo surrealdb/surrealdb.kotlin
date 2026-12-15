@@ -1,6 +1,7 @@
 package com.surrealdb.kotlin.memory.ns
 
 import com.surrealdb.kotlin.memory.AgentMemoryTransport
+import com.surrealdb.kotlin.memory.listField
 import com.surrealdb.kotlin.memory.model.KeyDetail
 import com.surrealdb.kotlin.memory.model.MintedKey
 import com.surrealdb.kotlin.memory.onBehalfOfHeader
@@ -33,12 +34,12 @@ public class KeysNamespace internal constructor(
             params = mapOf("ttlSeconds" to ttlSeconds),
             headers = onBehalfOfHeader(onBehalfOf),
         )
-        return transport.json.decodeFromJsonElement(MintedKey.serializer(), body!!)
+        return transport.decode(MintedKey.serializer(), body)
     }
 
     public suspend fun list(onBehalfOf: String? = null): List<KeyDetail> {
         val body = transport.get(base, headers = onBehalfOfHeader(onBehalfOf)) ?: return emptyList()
-        return transport.json.decodeFromJsonElement(ListSerializer(KeyDetail.serializer()), body)
+        return transport.decode(ListSerializer(KeyDetail.serializer()), body.listField("keys"))
     }
 
     public suspend fun delete(keyName: String, onBehalfOf: String? = null) {
@@ -55,6 +56,6 @@ public class KeysNamespace internal constructor(
             params = mapOf("ttlSeconds" to ttlSeconds),
             headers = onBehalfOfHeader(onBehalfOf),
         )
-        return transport.json.decodeFromJsonElement(MintedKey.serializer(), body!!)
+        return transport.decode(MintedKey.serializer(), body)
     }
 }

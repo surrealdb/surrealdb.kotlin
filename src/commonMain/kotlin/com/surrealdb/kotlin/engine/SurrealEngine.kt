@@ -22,6 +22,8 @@ internal interface SurrealEngine : SurrealProtocol, AutoCloseable {
     val events: SharedFlow<SurrealConnectionEvent>
 
     suspend fun start()
+
+    fun publishEvent(event: SurrealConnectionEvent)
 }
 
 /**

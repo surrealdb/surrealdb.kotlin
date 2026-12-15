@@ -15,18 +15,17 @@ public class TracesNamespace internal constructor(
 
     public suspend fun list(limit: Int? = null, onBehalfOf: String? = null): List<TraceRecordJson> {
         val body = transport.get(base, mapOf("limit" to limit), onBehalfOfHeader(onBehalfOf)) ?: return emptyList()
-        return transport.json
-            .decodeFromJsonElement(TraceListResponseJson.serializer(), body)
+        return transport.decode(TraceListResponseJson.serializer(), body)
             .traces
     }
 
     public suspend fun get(traceId: String, onBehalfOf: String? = null): TraceRecordJson {
         val body = transport.get("$base/${quotePath(traceId)}", headers = onBehalfOfHeader(onBehalfOf))
-        return transport.json.decodeFromJsonElement(TraceRecordJson.serializer(), body!!)
+        return transport.decode(TraceRecordJson.serializer(), body)
     }
 
     public suspend fun stats(onBehalfOf: String? = null): TraceStatsResponseJson {
         val body = transport.get("$base/stats", headers = onBehalfOfHeader(onBehalfOf))
-        return transport.json.decodeFromJsonElement(TraceStatsResponseJson.serializer(), body!!)
+        return transport.decode(TraceStatsResponseJson.serializer(), body)
     }
 }

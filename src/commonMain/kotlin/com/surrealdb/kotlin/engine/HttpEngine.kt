@@ -1,6 +1,8 @@
 package com.surrealdb.kotlin.engine
 
 import com.surrealdb.kotlin.SurrealClientConfig
+import com.surrealdb.kotlin.error.SurrealAuthenticationException
+import com.surrealdb.kotlin.error.SurrealErrorKind.NotAllowed
 import com.surrealdb.kotlin.error.SurrealTransportException
 import com.surrealdb.kotlin.internal.SurrealCodec
 import com.surrealdb.kotlin.internal.normalizeRpcEndpoint
@@ -12,6 +14,7 @@ import io.ktor.client.request.headers
 import io.ktor.client.request.post
 import io.ktor.client.request.setBody
 import io.ktor.http.HttpHeaders
+import io.ktor.http.HttpStatusCode
 import io.ktor.http.isSuccess
 import kotlin.concurrent.Volatile
 
@@ -21,10 +24,7 @@ internal class HttpEngine(
     codec: SurrealCodec,
 ) : RpcEngine(config, httpClient, codec) {
 
-    override val features: Set<SurrealFeature> = setOf(
-        SurrealFeature.ExportImport,
-        SurrealFeature.SurrealML,
-    )
+    override val features: Set<SurrealFeature> = emptySet()
 
     @Volatile private var started = false
 
@@ -54,6 +54,16 @@ internal class HttpEngine(
         }
 
         val bytes = response.body<ByteArray>()
+        // SurrealDB answers 401, with a plain-text reason, when it rejects the request's token.
+        // Typed like the WebSocket's rejection, so automatic sign-in can replace the token.
+        if (response.status == HttpStatusCode.Unauthorized) {
+            val reason = bytes.decodeToString()
+            throw SurrealAuthenticationException(
+                code = response.status.value,
+                message = reason,
+                kind = NotAllowed(NotAllowed.Detail.Auth(NotAllowed.AuthReason.Unrecognized(reason))),
+            )
+        }
         if (!response.status.isSuccess()) {
             throw SurrealTransportException(
                 "SurrealDB request failed with HTTP ${response.status.value}: ${bytes.decodeToString()}"
