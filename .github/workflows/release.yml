@@ -11,6 +11,8 @@ jobs:
   maven-central:
     # The iOS targets only build on macOS.
     runs-on: macos-latest
+    # Holds the Central token and signing key; restricted to v* tags and needs a reviewer's approval.
+    environment: maven-central
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
 
