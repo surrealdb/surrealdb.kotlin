@@ -39,8 +39,8 @@ class QueryBuilderTest {
 
     @Test
     fun `a record id keeps the type of its key`() {
-        assertTrue(JsonPrimitive(1) in SelectQuery(dispatcher, RecordId("person", 1)).compile().bindings.values)
-        assertTrue(JsonPrimitive("1") in SelectQuery(dispatcher, RecordId("person", "1")).compile().bindings.values)
+        assertTrue(JsonPrimitive("person:1") in SelectQuery(dispatcher, RecordId("person", 1)).compile().bindings.values)
+        assertTrue(JsonPrimitive("person:`1`") in SelectQuery(dispatcher, RecordId("person", "1")).compile().bindings.values)
         assertFailsWith<IllegalArgumentException> { RecordId("person", 1.5) }
     }
 
@@ -61,10 +61,10 @@ class QueryBuilderTest {
     }
 
     @Test
-    fun `select from record id binds table and id separately`() {
+    fun `select from record id binds its text`() {
         val q = SelectQuery(dispatcher, RecordId("person", "alice")).compile()
         assertTrue(q.surql.startsWith("SELECT * FROM ONLY type::record("))
-        assertEquals(2, q.bindings.size)
+        assertEquals(1, q.bindings.size)
     }
 
     @Test
@@ -184,13 +184,14 @@ class QueryBuilderTest {
     }
 
     @Test
-    fun `insert compiles to INSERT INTO with bound table and data`() {
+    fun `insert compiles to INSERT INTO with an escaped table and bound data`() {
         val q = InsertQuery(
             dispatcher,
             Table("person"),
             buildJsonObject { put("name", JsonPrimitive("A")) },
         ).compile()
-        assertTrue(q.surql.startsWith("INSERT INTO $"))
+        assertTrue(q.surql.startsWith("INSERT INTO person $"))
+        assertTrue(InsertQuery(dispatcher, Table("my-table`x"), JsonPrimitive(1)).compile().surql.startsWith("INSERT INTO `my-table\\`x` $"))
     }
 
     @Test
@@ -200,7 +201,7 @@ class QueryBuilderTest {
             Table("likes"),
             buildJsonObject { put("in", JsonPrimitive("p:a")) },
         ).compile()
-        assertTrue(q.surql.startsWith("INSERT RELATION INTO $"))
+        assertTrue(q.surql.startsWith("INSERT RELATION INTO likes $"))
     }
 
     // ── run ──

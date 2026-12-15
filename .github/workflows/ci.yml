@@ -7,11 +7,19 @@ on:
 
 jobs:
   jvm:
+    name: jvm (SurrealDB ${{ matrix.surrealdb-version }})
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # The surrealdb/surrealdb:vN tags are the newest release of each major line, so a new
+        # release is tested without a change here. One run covers HTTP and WebSocket. Tests of
+        # a feature an older server lacks skip themselves on it (see serverMajor in the tests).
+        surrealdb-version: ["v2", "v3", "v4"]
     env:
       SURREAL_RUN_INTEGRATION: "true"
       SURREAL_JVM_ENDPOINT: "http://127.0.0.1:8000"
-      SURREALDB_IMAGE: "surrealdb/surrealdb:latest"
+      SURREALDB_IMAGE: "surrealdb/surrealdb:${{ matrix.surrealdb-version }}"
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
 
@@ -24,6 +32,7 @@ jobs:
       - name: Start SurrealDB
         run: |
           docker run -d --name surrealdb -p 8000:8000 "$SURREALDB_IMAGE" start --user root --pass root memory
+          docker run --rm "$SURREALDB_IMAGE" version
           for i in {1..20}; do
             if curl -fsS "$SURREAL_JVM_ENDPOINT/health" > /dev/null; then
               exit 0

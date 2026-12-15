@@ -3,9 +3,11 @@ package com.surrealdb.kotlin
 import com.surrealdb.kotlin.engine.SurrealConnectionEvent
 import com.surrealdb.kotlin.engine.SurrealFeature
 import com.surrealdb.kotlin.query.RecordId
+import com.surrealdb.kotlin.query.RecordIdRange
 import com.surrealdb.kotlin.query.Table
 import kotlinx.coroutines.flow.firstOrNull
 import com.surrealdb.kotlin.error.SurrealAuthenticationException
+import com.surrealdb.kotlin.error.SurrealRpcException
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -144,6 +146,7 @@ class SurrealJvmIntegrationTest {
 
         val client = SurrealClient(SurrealClientConfig(url = wsEndpoint, autoConnect = true))
         try {
+            assumeTrue(client.serverMajor() >= 3, "SurrealDB 2.x has no begin or commit RPC")
             assertTrue(SurrealFeature.Transactions in client.features)
 
             client.signin(
@@ -250,6 +253,8 @@ class SurrealJvmIntegrationTest {
             val a = client.newSession().apply { signin(root); use("ns_a", "db_a"); `let`("who", JsonPrimitive("a")) }
             val b = client.newSession().apply { signin(root); use("ns_b", "db_b") }
             val anonymous = client.newSession()
+            // 2.x sends no error `kind`, so it refuses with a plain SurrealRpcException.
+            val typedErrors = client.serverMajor() >= 3
 
             // Before the fix, a context switch could land between another session's
             // authenticate/use and its query, so queries ran as the wrong session.
@@ -265,7 +270,9 @@ class SurrealJvmIntegrationTest {
                     }
                     launch {
                         val failure = runCatching { anonymous.query("RETURN session::ns()") }.exceptionOrNull()
-                        assertTrue(failure is SurrealAuthenticationException, "an anonymous query ran: $failure")
+                        val refused = if (typedErrors) failure is SurrealAuthenticationException
+                            else failure is SurrealRpcException && "Not enough permissions" in failure.message.orEmpty()
+                        assertTrue(refused, "an anonymous query ran: $failure")
                     }
                 }
             }
@@ -282,6 +289,7 @@ class SurrealJvmIntegrationTest {
 
         val admin = SurrealClient(SurrealClientConfig(url = httpEndpoint))
         try {
+            assumeTrue(admin.serverMajor() >= 3, "SurrealDB 2.x has no refresh tokens")
             admin.signin(buildJsonObject {
                 put("user", JsonPrimitive("root"))
                 put("pass", JsonPrimitive("root"))
@@ -330,17 +338,28 @@ class SurrealJvmIntegrationTest {
                 put("pass", JsonPrimitive("root"))
             })
             client.use("main", "main")
-            client.query("CREATE target:1 SET n = 1; CREATE target:`1` SET n = 2")
-
-            // A whole table with more than one record: `ONLY` would make these fail.
-            assertEquals(2, client.select(Table("target")).await().jsonArray.size)
-            assertEquals(2, client.update(Table("target")).content(buildJsonObject { put("n", JsonPrimitive(3)) }).await().jsonArray.size)
+            client.query("CREATE target:1 SET key = 'int'; CREATE target:`1` SET key = 'string'")
+            // Records are told apart by a field: 2.0 prints `target:⟨1⟩` where later versions print `target:`1``.
+            suspend fun keyOf(id: Any) = client.select(id).await().jsonObject["key"]?.jsonPrimitive?.content
 
             // An integer key and a string key are different records.
-            assertEquals("target:1", client.select(RecordId("target", 1)).await().jsonObject["id"]?.jsonPrimitive?.content)
-            assertEquals("target:`1`", client.select(RecordId("target", "1")).await().jsonObject["id"]?.jsonPrimitive?.content)
+            assertEquals("int", keyOf(RecordId("target", 1)))
+            assertEquals("string", keyOf(RecordId("target", "1")))
+
+            // A key that needs escaping, and a range, which goes into the query as escaped text.
+            client.create(RecordId("target", "a`b\\c")).content(buildJsonObject { put("key", JsonPrimitive("escaped")) }).await()
+            assertEquals("escaped", keyOf(RecordId("target", "a`b\\c")))
+            assertEquals("[\"int\"]", client.select(RecordIdRange("target", 1, 2)).value("key").await().toString())
+
+            // A whole table with more than one record: `ONLY` would make these fail.
+            assertEquals(3, client.select(Table("target")).await().jsonArray.size)
+            assertEquals(3, client.update(Table("target")).content(buildJsonObject { put("n", JsonPrimitive(3)) }).await().jsonArray.size)
         } finally {
             client.close()
         }
     }
 }
+
+/** The server's major version, from `version` (such as "surrealdb-2.7.0"), to skip what older servers lack. */
+private suspend fun SurrealClient.serverMajor(): Int =
+    Regex("""(\d+)\.\d+\.\d+""").find(version().toString())!!.groupValues[1].toInt()

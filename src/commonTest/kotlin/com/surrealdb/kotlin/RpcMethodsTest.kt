@@ -285,6 +285,7 @@ class RpcMethodsTest {
         val h = Harness().apply { stubResult = envelope() }
         h.client.delete(RecordId("person", "1")).await()
         assertTrue(h.lastSurql().startsWith("DELETE ONLY type::record("))
+        assertTrue(h.lastSurql().endsWith(" RETURN BEFORE"), "delete returns the deleted record, as in JavaScript")
     }
 
     // ── graph ──
@@ -302,14 +303,14 @@ class RpcMethodsTest {
     fun `insert builder compiles to INSERT INTO with bound data`() = runTest {
         val h = Harness().apply { stubResult = envelope() }
         h.client.insert(Table("person"), buildJsonObject { put("name", JsonPrimitive("A")) }).await()
-        assertTrue(h.lastSurql().startsWith("INSERT INTO $"))
+        assertTrue(h.lastSurql().startsWith("INSERT INTO person $"))
     }
 
     @Test
     fun `insertRelation builder compiles to INSERT RELATION INTO`() = runTest {
         val h = Harness().apply { stubResult = envelope() }
         h.client.insertRelation(Table("likes"), buildJsonObject { put("in", JsonPrimitive("p:a")) }).await()
-        assertTrue(h.lastSurql().startsWith("INSERT RELATION INTO $"))
+        assertTrue(h.lastSurql().startsWith("INSERT RELATION INTO likes $"))
     }
 
     @Test

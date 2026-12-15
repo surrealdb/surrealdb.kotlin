@@ -32,8 +32,6 @@ public fun toJson(value: Any?): JsonElement = when (value) {
  * [Table], [RecordId], and [RecordIdRange] expand into the SurrealQL type
  * constructors with their fields bound separately.
  */
-private val IDENT = Regex("""[A-Za-z_][A-Za-z0-9_]*""")
-
 internal fun BoundQuery.appendValue(value: Any?): BoundQuery = apply {
     when (value) {
         is Table -> {
@@ -42,27 +40,15 @@ internal fun BoundQuery.appendValue(value: Any?): BoundQuery = apply {
             appendLiteral(")")
         }
         is RecordId -> {
-            // SurrealDB v3 calls this `type::record`; the older `type::thing`
-            // is gone. We bind both halves so callers can't inject.
+            // One bound argument, parsed by the server: `type::record($tb, $id)` is a cast in
+            // SurrealDB 2.x, and 3.x has no `type::thing`, so only this form works on both.
             appendLiteral("type::record(")
-            bind(JsonPrimitive(value.table))
-            appendLiteral(", ")
-            bind(toJson(value.id))
+            bind(JsonPrimitive(value.toString()))
             appendLiteral(")")
         }
-        is RecordIdRange -> {
-            // Range literals in v3 are `tb:start..end` — there's no
-            // type::range constructor that accepts table+start+end. Inline
-            // the table after validating it as an identifier.
-            require(IDENT.matches(value.table)) {
-                "RecordIdRange.table must be a plain identifier (got '${value.table}')"
-            }
-            appendLiteral(value.table)
-            appendLiteral(":")
-            if (value.start != null) bind(toJson(value.start)) else appendLiteral("..")
-            if (value.start != null) appendLiteral(if (value.includeEnd) "..=" else "..")
-            if (value.end != null) bind(toJson(value.end))
-        }
+        // No function builds a range from bound values (`tb:$a..$b` is a parse error on every
+        // version), so the escaped text is inlined.
+        is RecordIdRange -> appendLiteral(value.toString())
         else -> bind(toJson(value))
     }
 }

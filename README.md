@@ -7,6 +7,8 @@ Kotlin Multiplatform SurrealDB driver for:
 
 API surface and behaviour mirror [surrealdb.js v2.0.3](https://github.com/surrealdb/surrealdb.js), which is the cross-SDK reference.
 
+It works with SurrealDB 2.x, 3.x and 4.x, and CI tests the newest release of each.
+
 ## Features
 
 - Single-URL connection. The engine is selected from the protocol: `http://` or `https://` use the HTTP engine; `ws://` or `wss://` use the WebSocket engine.
@@ -185,7 +187,7 @@ if (client.supports(SurrealFeature.LiveQueries)) {
 }
 ```
 
-`HttpEngine` advertises no optional features. `WebSocketEngine` advertises `LiveQueries`, `Sessions`, `Transactions`, and `RefreshTokens`. Import and export are not implemented yet, so neither engine advertises `ExportImport`, and `SurrealML` is deprecated because SurrealDB 4.0 removed it. Calling an unsupported method throws `SurrealFeatureNotSupportedException`.
+`HttpEngine` advertises no optional features. `WebSocketEngine` advertises `LiveQueries`, `Sessions`, `Transactions`, and `RefreshTokens`. SurrealDB 2.x has no transaction or refresh RPC, so a 2.x server refuses a transaction, and its signin returns no refresh token. Import and export are not implemented yet, so neither engine advertises `ExportImport`, and `SurrealML` is deprecated because SurrealDB 4.0 removed it. Calling an unsupported method throws `SurrealFeatureNotSupportedException`.
 
 ## Agent Memory
 

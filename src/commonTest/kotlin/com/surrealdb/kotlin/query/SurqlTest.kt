@@ -1,6 +1,8 @@
 package com.surrealdb.kotlin.query
 
 import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.add
+import kotlinx.serialization.json.buildJsonArray
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
@@ -49,11 +51,21 @@ class SurqlTest {
     }
 
     @Test
-    fun `record id binds table and id parts separately`() {
+    fun `record id binds its escaped text as one argument`() {
         val q = BoundQuery()
         q.appendValue(RecordId("user", "alice"))
-        assertEquals(2, q.bindings.size)
-        assertTrue(q.surql.startsWith("type::record("))
+        assertEquals(listOf(JsonPrimitive("user:alice")), q.bindings.values.toList())
+        assertTrue(q.surql.startsWith("type::record(\$"))
+    }
+
+    @Test
+    fun `record ids and ranges escape tables and keys`() {
+        assertEquals("`my-table`:`a\\`b\\\\c`", RecordId("my-table", "a`b\\c").toString())
+        assertEquals("user:[1,\"a\"]", RecordId("user", buildJsonArray { add(1); add("a") }).toString())
+        assertEquals("user:1..=5", RecordIdRange("user", 1, 5, includeEnd = true).toString())
+        assertEquals("user:..zara", RecordIdRange("user", end = "zara").toString())
+        assertEquals("user:`1`..", RecordIdRange("user", start = "1").toString())
+        assertEquals("SELECT * FROM user:1..5", BoundQuery().appendLiteral("SELECT * FROM ").appendValue(RecordIdRange("user", 1, 5)).surql)
     }
 
     @Test
