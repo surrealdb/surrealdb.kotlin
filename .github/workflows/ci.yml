@@ -6,6 +6,34 @@ on:
   pull_request:
 
 jobs:
+  lint:
+    name: lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@c1e323688fd81a25caa38c78aa6df2d33d3e20d9 # v4.8.0
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      # Fails on any finding that is not in config/detekt/baseline.xml.
+      - name: Run detekt
+        run: ./gradlew --no-daemon detekt
+
+  actionlint:
+    name: actionlint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+
+      # The image bundles shellcheck, so the run: scripts are checked as well.
+      - name: Run actionlint
+        uses: docker://rhysd/actionlint@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667 # 1.7.12
+        with:
+          args: -color
+
   jvm:
     name: jvm (SurrealDB ${{ matrix.surrealdb-version }})
     runs-on: ubuntu-latest
@@ -33,7 +61,7 @@ jobs:
         run: |
           docker run -d --name surrealdb -p 8000:8000 "$SURREALDB_IMAGE" start --user root --pass root memory
           docker run --rm "$SURREALDB_IMAGE" version
-          for i in {1..20}; do
+          for _ in {1..20}; do
             if curl -fsS "$SURREAL_JVM_ENDPOINT/health" > /dev/null; then
               exit 0
             fi

@@ -5,6 +5,7 @@ plugins {
     kotlin("plugin.serialization") version "2.1.10"
     id("com.android.library") version "8.8.2"
     id("org.jetbrains.dokka") version "2.0.0"
+    id("io.gitlab.arturbosch.detekt") version "1.23.8"
     `maven-publish`
 }
 
@@ -89,6 +90,17 @@ android {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
+}
+
+detekt {
+    // Every source set, main and test, on every platform.
+    source.setFrom("src")
+    buildUponDefaultConfig = true
+    baseline = file("config/detekt/baseline.xml")
+}
+
+dependencies {
+    detektPlugins("io.gitlab.arturbosch.detekt:detekt-formatting:1.23.8")
 }
 
 tasks.withType<Test>().configureEach {
