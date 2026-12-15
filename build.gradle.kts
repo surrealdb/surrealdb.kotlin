@@ -6,7 +6,7 @@ plugins {
     id("com.android.library") version "8.8.2"
     id("org.jetbrains.dokka") version "2.0.0"
     id("io.gitlab.arturbosch.detekt") version "1.23.8"
-    `maven-publish`
+    id("com.vanniktech.maven.publish") version "0.35.0"
 }
 
 group = providers.gradleProperty("GROUP").get()
@@ -111,40 +111,5 @@ tasks.withType<Test>().configureEach {
         showCauses = true
         showStackTraces = true
         exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
-    }
-}
-
-publishing {
-    publications.withType<MavenPublication>().configureEach {
-        artifactId = when (name) {
-            "kotlinMultiplatform" -> "kotlin"
-            else -> "kotlin-$name"
-        }
-
-        pom {
-            name.set("SurrealDB Kotlin")
-            description.set("Kotlin Multiplatform SurrealDB v3 driver")
-            url.set(providers.gradleProperty("POM_URL"))
-
-            licenses {
-                license {
-                    name.set(providers.gradleProperty("POM_LICENSE_NAME"))
-                    url.set(providers.gradleProperty("POM_LICENSE_URL"))
-                }
-            }
-
-            developers {
-                developer {
-                    id.set(providers.gradleProperty("POM_DEVELOPER_ID"))
-                    name.set(providers.gradleProperty("POM_DEVELOPER_NAME"))
-                }
-            }
-
-            scm {
-                url.set(providers.gradleProperty("POM_SCM_URL"))
-                connection.set(providers.gradleProperty("POM_SCM_CONNECTION"))
-                developerConnection.set(providers.gradleProperty("POM_SCM_DEV_CONNECTION"))
-            }
-        }
     }
 }
