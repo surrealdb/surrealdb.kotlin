@@ -97,22 +97,27 @@ internal class ConnectionController(
         engine.use(namespace, database, snapshot(sessionId))
 
     suspend fun signup(sessionId: String, params: kotlinx.serialization.json.JsonObject): JsonElement =
-        engine.signup(params, snapshot(sessionId))
+        engine.signup(params, withoutToken(sessionId))
 
     suspend fun signin(sessionId: String, params: kotlinx.serialization.json.JsonObject): JsonElement =
-        engine.signin(params, snapshot(sessionId))
+        engine.signin(params, withoutToken(sessionId))
 
     suspend fun authenticate(sessionId: String, token: String): JsonElement =
-        engine.authenticate(token, snapshot(sessionId))
+        engine.authenticate(token, withoutToken(sessionId))
 
     suspend fun refresh(sessionId: String, tokens: kotlinx.serialization.json.JsonObject): JsonElement =
         engine.refresh(tokens, snapshot(sessionId))
 
     suspend fun invalidate(sessionId: String): JsonElement =
-        engine.invalidate(snapshot(sessionId))
+        engine.invalidate(withoutToken(sessionId))
 
     suspend fun reset(sessionId: String): JsonElement =
-        engine.reset(snapshot(sessionId))
+        engine.reset(withoutToken(sessionId))
+
+    // The calls above replace or clear the session's auth, so its token is not sent with them. A
+    // token the server now rejects (it expired, or the server restarted) would otherwise fail
+    // them too: HTTP answers 401, and the WebSocket re-authenticates with it first.
+    private suspend fun withoutToken(sessionId: String): SessionSnapshot = snapshot(sessionId).copy(token = null)
 
     suspend fun query(
         sessionId: String,

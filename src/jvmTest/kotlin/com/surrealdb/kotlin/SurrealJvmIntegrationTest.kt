@@ -327,6 +327,72 @@ class SurrealJvmIntegrationTest {
     }
 
     @Test
+    fun `signing in again replaces an expired token`(): Unit = runBlocking {
+        assumeTrue(System.getenv("SURREAL_RUN_INTEGRATION") == "true")
+        val httpEndpoint = System.getenv("SURREAL_JVM_ENDPOINT") ?: "http://127.0.0.1:8000"
+        val wsEndpoint = httpEndpoint.replace("http://", "ws://").replace("https://", "wss://")
+        val ada = buildJsonObject {
+            put("ns", JsonPrimitive("stale"))
+            put("db", JsonPrimitive("stale"))
+            put("ac", JsonPrimitive("account"))
+            put("name", JsonPrimitive("ada"))
+        }
+
+        val admin = SurrealClient(SurrealClientConfig(url = httpEndpoint))
+        val major = try {
+            admin.signin(buildJsonObject {
+                put("user", JsonPrimitive("root"))
+                put("pass", JsonPrimitive("root"))
+            })
+            admin.query("DEFINE NAMESPACE IF NOT EXISTS stale; USE NS stale; DEFINE DATABASE IF NOT EXISTS stale")
+            admin.use("stale", "stale")
+            admin.query(
+                "DEFINE ACCESS OVERWRITE account ON DATABASE TYPE RECORD " +
+                    "SIGNIN (SELECT * FROM user WHERE name = \$name) " +
+                    "DURATION FOR TOKEN 1s, FOR SESSION 1h; " +
+                    "UPSERT user:ada SET name = 'ada'",
+            )
+            admin.serverMajor()
+        } finally {
+            admin.close()
+        }
+
+        suspend fun SurrealSession.access() = query("RETURN \$access").jsonArray[0].jsonObject["result"].toString()
+
+        for (endpoint in listOf(httpEndpoint, wsEndpoint)) {
+            // 2.x sends no error kind over WebSocket, so the rejection is not typed and automatic
+            // sign-in cannot recognise it. HTTP answers 401 on every version.
+            val typedRejection = endpoint == httpEndpoint || major >= 3
+            val client = SurrealClient(
+                SurrealClientConfig(
+                    url = endpoint,
+                    autoAuthenticate = true,
+                    credentialProvider = { SurrealAuthInput.SignIn(ada) },
+                ),
+            )
+            try {
+                val manual = client.newSession()
+                manual.signin(ada)
+                client.signin(ada)
+                delay(1_500)
+
+                // Switching sessions makes the WebSocket send each session's token again, as a
+                // reconnect does; over HTTP every request carries it. The server now rejects it.
+                client.newSession().ping()
+                manual.signin(ada)
+                assertEquals("\"account\"", manual.access(), endpoint)
+
+                if (typedRejection) {
+                    client.newSession().ping()
+                    assertEquals("\"account\"", client.access(), endpoint)
+                }
+            } finally {
+                client.close()
+            }
+        }
+    }
+
+    @Test
     fun `builders reach whole tables and keys of every type`(): Unit = runBlocking {
         assumeTrue(System.getenv("SURREAL_RUN_INTEGRATION") == "true")
         val endpoint = System.getenv("SURREAL_JVM_ENDPOINT") ?: "http://127.0.0.1:8000"
