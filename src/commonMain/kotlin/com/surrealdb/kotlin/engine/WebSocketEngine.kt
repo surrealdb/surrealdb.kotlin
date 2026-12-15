@@ -94,8 +94,7 @@ internal class WebSocketEngine(
         request: SurrealRpcRequest,
         session: SessionSnapshot,
     ): SurrealRpcResponse {
-        awaitReady()
-        return inContext(session, exclusive = request.method in CONTEXT_METHODS) { sendBuffered(request) }
+        return resending { inContext(session, exclusive = request.method in CONTEXT_METHODS) { sendBuffered(request) } }
     }
 
     override suspend fun liveQuery(
@@ -103,12 +102,11 @@ internal class WebSocketEngine(
         diff: Boolean?,
         session: SessionSnapshot,
     ): LiveQuerySubscription {
-        awaitReady()
         val params = buildList {
             add(JsonPrimitive(table))
             if (diff != null) add(JsonPrimitive(diff))
         }
-        val response = inContext(session, exclusive = false) { sendBuffered(newRequest("live", params)) }
+        val response = resending { inContext(session, exclusive = false) { sendBuffered(newRequest("live", params)) } }
         response.error?.let { throw mapRpcError(it) }
         val id = response.result?.jsonPrimitive?.content
             ?: throw SurrealProtocolException("Live query did not return a subscription id")
@@ -141,7 +139,7 @@ internal class WebSocketEngine(
                 } catch (cause: Throwable) {
                     publishEvent(SurrealConnectionEvent.Error(cause))
                     if (!reconnect.allowed) {
-                        failAllPending(SurrealTransportException("Failed to connect", cause))
+                        giveUp(SurrealTransportException("Failed to connect", cause))
                         return
                     }
                     val delayMs = reconnect.nextDelay()
@@ -150,9 +148,13 @@ internal class WebSocketEngine(
                     continue
                 }
 
-                stateMutex.withLock { wsSession = newSession }
-                resetAppliedContext()
-                replayPending(newSession)
+                // Like a context switch: once the old socket's requests have failed, start from the new
+                // socket's empty session, so no request goes out under a context it does not have.
+                gate.withLock {
+                    inFlightMutex.withLock { idle }.await()
+                    resetAppliedContext()
+                    stateMutex.withLock { wsSession = newSession }
+                }
 
                 publishEvent(SurrealConnectionEvent.Connected)
                 ready = true
@@ -163,8 +165,11 @@ internal class WebSocketEngine(
                 ready = false
                 readyDeferred = CompletableDeferred()
 
-                stateMutex.withLock { if (wsSession === newSession) wsSession = null }
-                resetAppliedContext()
+                val lost = stateMutex.withLock {
+                    if (wsSession === newSession) wsSession = null
+                    pendingRequests.values.toList()
+                }
+                lost.forEach { it.deferred.completeExceptionally(ConnectionLost(cause)) }
                 // shortcut: live queries die with the socket and are not registered again, so they
                 // end with an error rather than going quiet; restarting them needs P3's sessions.
                 endLiveQueries(SurrealTransportException("The connection was lost, which ended this live query", cause))
@@ -175,7 +180,7 @@ internal class WebSocketEngine(
                 }
 
                 if (terminated || !reconnect.allowed) {
-                    failAllPending(SurrealTransportException("WebSocket terminated", cause))
+                    giveUp(SurrealTransportException("WebSocket terminated", cause))
                     return
                 }
 
@@ -190,13 +195,6 @@ internal class WebSocketEngine(
             if (!readyDeferred.isCompleted) {
                 readyDeferred.completeExceptionally(SurrealTransportException("Engine terminated"))
             }
-        }
-    }
-
-    private suspend fun replayPending(socket: DefaultClientWebSocketSession) {
-        val calls = stateMutex.withLock { pendingRequests.values.toList() }
-        for (call in calls) {
-            runCatching { socket.send(Frame.Text(codec.encodeWsText(call.request))) }
         }
     }
 
@@ -232,14 +230,11 @@ internal class WebSocketEngine(
         val call = BufferedCall(request, deferred)
 
         val socket = stateMutex.withLock {
-            pendingRequests[request.id] = call
-            wsSession
-        }
+            wsSession?.also { pendingRequests[request.id] = call }
+        } ?: throw ConnectionLost(null)
 
-        if (socket != null) {
-            runCatching { socket.send(Frame.Text(codec.encodeWsText(request))) }
-                .onFailure { /* will be replayed on reconnect */ }
-        }
+        // A send that fails is followed by the drop, which fails the call with ConnectionLost.
+        runCatching { socket.send(Frame.Text(codec.encodeWsText(request))) }
 
         return try {
             if (config.requestTimeoutMillis > 0) withTimeout(config.requestTimeoutMillis) { deferred.await() }
@@ -257,6 +252,22 @@ internal class WebSocketEngine(
         if (connectLoopJob == null) start()
         readyDeferred.await()
     }
+
+    // A request the server never answered is sent again once the connection is back, through
+    // inContext, so it runs under its own session's auth, namespace and database. As in the
+    // JavaScript SDK, a write the server ran before the connection dropped then runs twice.
+    private suspend fun <T> resending(block: suspend () -> T): T {
+        while (true) {
+            awaitReady()
+            try {
+                return block()
+            } catch (_: ConnectionLost) {
+                // The next pass waits for the new connection.
+            }
+        }
+    }
+
+    private class ConnectionLost(cause: Throwable?) : Exception("The connection was lost before the reply", cause)
 
     private suspend fun <T> inContext(snap: SessionSnapshot, exclusive: Boolean, block: suspend () -> T): T {
         gate.withLock {
@@ -326,6 +337,12 @@ internal class WebSocketEngine(
     }
 
     // ── Cleanup ──────────────────────────────────────────────────────────────
+
+    // Requests waiting to be sent again get the reason too, rather than the bare "Engine terminated".
+    private suspend fun giveUp(cause: SurrealTransportException) {
+        readyDeferred.completeExceptionally(cause)
+        failAllPending(cause)
+    }
 
     private suspend fun failAllPending(cause: SurrealTransportException) {
         val pending: List<BufferedCall>
