@@ -86,7 +86,7 @@ public class MemoryNamespace internal constructor(
             location?.let { put("location", transport.json.encodeToJsonElement(GeoFilterJson.serializer(), it)) }
         }
         val body = transport.post("$base/query", payload, onBehalfOfHeader(onBehalfOf))
-        return transport.json.decodeFromJsonElement(QueryMemoryResponseJson.serializer(), body!!)
+        return transport.decode(QueryMemoryResponseJson.serializer(), body)
     }
 
     public suspend fun context(
@@ -105,17 +105,17 @@ public class MemoryNamespace internal constructor(
             scopeView?.let { put("scopeView", it) }
         }
         val body = transport.post("$base/context", payload, onBehalfOfHeader(onBehalfOf))
-        return transport.json.decodeFromJsonElement(ContextQueryResponseJson.serializer(), body!!)
+        return transport.decode(ContextQueryResponseJson.serializer(), body)
     }
 
     public suspend fun state(onBehalfOf: String? = null): StateResponseJson {
         val body = transport.get("$base/state", headers = onBehalfOfHeader(onBehalfOf))
-        return transport.json.decodeFromJsonElement(StateResponseJson.serializer(), body!!)
+        return transport.decode(StateResponseJson.serializer(), body)
     }
 
     public suspend fun profile(onBehalfOf: String? = null): ProfileResponseJson {
         val body = transport.get("$base/profile", headers = onBehalfOfHeader(onBehalfOf))
-        return transport.json.decodeFromJsonElement(ProfileResponseJson.serializer(), body!!)
+        return transport.decode(ProfileResponseJson.serializer(), body)
     }
 
     public suspend fun reflect(
@@ -128,7 +128,7 @@ public class MemoryNamespace internal constructor(
             if (persist) put("persist", true)
         }
         val body = transport.post("$base/reflect", payload, onBehalfOfHeader(onBehalfOf))
-        return transport.json.decodeFromJsonElement(ReflectResponseJson.serializer(), body!!)
+        return transport.decode(ReflectResponseJson.serializer(), body)
     }
 
     public suspend fun forget(
@@ -141,7 +141,7 @@ public class MemoryNamespace internal constructor(
             if (purge) put("purge", true)
         }
         val body = transport.post("$base/forget", payload, onBehalfOfHeader(onBehalfOf))
-        return transport.json.decodeFromJsonElement(ForgetResponseJson.serializer(), body!!)
+        return transport.decode(ForgetResponseJson.serializer(), body)
     }
 
     public suspend fun chat(
@@ -162,7 +162,7 @@ public class MemoryNamespace internal constructor(
             if (bypassCache) put("bypassCache", true)
         }
         val body = transport.post("$base/chat", payload, onBehalfOfHeader(onBehalfOf))
-        return transport.json.decodeFromJsonElement(ChatResponseJson.serializer(), body!!)
+        return transport.decode(ChatResponseJson.serializer(), body)
     }
 
     public suspend fun createFact(
@@ -189,7 +189,7 @@ public class MemoryNamespace internal constructor(
             sessionId?.let { put("session_id", it) }
         }
         val body = transport.post("$base/facts", payload, onBehalfOfHeader(onBehalfOf))
-        return transport.json.decodeFromJsonElement(FactsResponseJson.serializer(), body!!)
+        return transport.decode(FactsResponseJson.serializer(), body)
     }
 
     public suspend fun createFactsBatch(
@@ -210,7 +210,7 @@ public class MemoryNamespace internal constructor(
             sessionId?.let { put("session_id", it) }
         }
         val body = transport.post("$base/facts/batch", payload, onBehalfOfHeader(onBehalfOf))
-        return transport.json.decodeFromJsonElement(FactsBatchResponseJson.serializer(), body!!)
+        return transport.decode(FactsBatchResponseJson.serializer(), body)
     }
 
     public suspend fun consolidate(
@@ -225,7 +225,7 @@ public class MemoryNamespace internal constructor(
             observationLimit?.let { put("observationLimit", it) }
         }
         val body = transport.post("$base/consolidate", payload, onBehalfOfHeader(onBehalfOf))
-        return transport.json.decodeFromJsonElement(ConsolidateResponseJson.serializer(), body!!)
+        return transport.decode(ConsolidateResponseJson.serializer(), body)
     }
 
     public suspend fun elaborate(
@@ -242,7 +242,7 @@ public class MemoryNamespace internal constructor(
             if (sweep) put("sweep", true)
         }
         val body = transport.post("$base/elaborate", payload, onBehalfOfHeader(onBehalfOf))
-        return transport.json.decodeFromJsonElement(ElaborateResponseJson.serializer(), body!!)
+        return transport.decode(ElaborateResponseJson.serializer(), body)
     }
 
     public suspend fun inspect(
@@ -264,6 +264,6 @@ public class MemoryNamespace internal constructor(
             ),
             onBehalfOfHeader(onBehalfOf),
         )
-        return transport.json.decodeFromJsonElement(InspectResponseJson.serializer(), body!!)
+        return transport.decode(InspectResponseJson.serializer(), body)
     }
 }

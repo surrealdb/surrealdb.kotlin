@@ -5,6 +5,9 @@ public enum class SurrealFeature {
     Transactions,
     Sessions,
     RefreshTokens,
+    /** Not advertised yet: import and export are not implemented. */
     ExportImport,
+
+    @Deprecated("SurrealDB 4.0 removed SurrealML, and this SDK never implemented it. No engine advertises it.")
     SurrealML,
 }

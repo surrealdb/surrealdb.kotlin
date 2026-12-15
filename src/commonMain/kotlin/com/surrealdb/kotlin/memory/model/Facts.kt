@@ -1,5 +1,6 @@
 package com.surrealdb.kotlin.memory.model
 
+import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
 @Serializable
@@ -20,7 +21,7 @@ public data class Triple(
     val key: String,
     val value: String? = null,
     val target: TripleEntity? = null,
-    val memoryCategory: MemoryCategory? = null,
+    @SerialName("memory_category") val memoryCategory: MemoryCategory? = null,
 )
 
 @Serializable

@@ -147,21 +147,35 @@ class RpcMethodsTest {
     // ── session variables ──
 
     @Test
-    fun `let sends key and value`() = runTest {
+    fun `let sends nothing and its variables go with each query of the session`() = runTest {
         val h = Harness()
         h.client.`let`("k", JsonPrimitive("v"))
-        assertEquals("let", h.lastMethod)
-        assertEquals("k", h.lastParams?.get(0)?.jsonPrimitive?.content)
-        assertEquals("v", h.lastParams?.get(1)?.jsonPrimitive?.content)
+        h.client.`let`("shadowed", JsonPrimitive("session"))
+        assertEquals(null, h.lastMethod)
+
+        h.client.query("RETURN [\$k, \$shadowed]", buildJsonObject { put("shadowed", JsonPrimitive("query")) })
+        val vars = h.lastParams?.get(1)?.jsonObject
+        assertEquals("v", vars?.get("k")?.jsonPrimitive?.content)
+        assertEquals("query", vars?.get("shadowed")?.jsonPrimitive?.content)
     }
 
     @Test
-    fun `unset sends only the key`() = runTest {
+    fun `variables stay with their own session`() = runTest {
         val h = Harness()
-        h.client.unset("k")
-        assertEquals("unset", h.lastMethod)
+        val other = h.client.newSession()
+        h.client.`let`("k", JsonPrimitive("v"))
+
+        other.query("RETURN \$k")
         assertEquals(1, h.lastParams?.size)
-        assertEquals("k", h.lastParams?.get(0)?.jsonPrimitive?.content)
+    }
+
+    @Test
+    fun `unset removes the variable from later queries`() = runTest {
+        val h = Harness()
+        h.client.`let`("k", JsonPrimitive("v"))
+        h.client.unset("k")
+        h.client.query("RETURN \$k")
+        assertEquals(1, h.lastParams?.size)
     }
 
     // ── query ──
@@ -190,11 +204,11 @@ class RpcMethodsTest {
         """{"id":"1","result":[{"status":"OK","time":"1ms","result":$stub}]}"""
 
     @Test
-    fun `select builder compiles to SELECT FROM ONLY with table binding`() = runTest {
+    fun `select builder compiles to SELECT FROM with table binding`() = runTest {
         val h = Harness().apply { stubResult = envelope() }
         h.client.select(Table("person")).await()
         assertEquals("query", h.lastMethod)
-        assertTrue(h.lastSurql().startsWith("SELECT * FROM ONLY type::table("))
+        assertTrue(h.lastSurql().startsWith("SELECT * FROM type::table("))
         // Bound table name lives in the vars object (second param).
         val vars = h.lastParams?.get(1)?.jsonObject
         assertEquals("person", vars?.values?.firstOrNull()?.jsonPrimitive?.content)
@@ -271,6 +285,7 @@ class RpcMethodsTest {
         val h = Harness().apply { stubResult = envelope() }
         h.client.delete(RecordId("person", "1")).await()
         assertTrue(h.lastSurql().startsWith("DELETE ONLY type::record("))
+        assertTrue(h.lastSurql().endsWith(" RETURN BEFORE"), "delete returns the deleted record, as in JavaScript")
     }
 
     // ── graph ──
@@ -288,14 +303,14 @@ class RpcMethodsTest {
     fun `insert builder compiles to INSERT INTO with bound data`() = runTest {
         val h = Harness().apply { stubResult = envelope() }
         h.client.insert(Table("person"), buildJsonObject { put("name", JsonPrimitive("A")) }).await()
-        assertTrue(h.lastSurql().startsWith("INSERT INTO $"))
+        assertTrue(h.lastSurql().startsWith("INSERT INTO person $"))
     }
 
     @Test
     fun `insertRelation builder compiles to INSERT RELATION INTO`() = runTest {
         val h = Harness().apply { stubResult = envelope() }
         h.client.insertRelation(Table("likes"), buildJsonObject { put("in", JsonPrimitive("p:a")) }).await()
-        assertTrue(h.lastSurql().startsWith("INSERT RELATION INTO $"))
+        assertTrue(h.lastSurql().startsWith("INSERT RELATION INTO likes $"))
     }
 
     @Test

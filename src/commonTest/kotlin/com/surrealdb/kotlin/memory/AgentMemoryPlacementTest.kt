@@ -10,7 +10,6 @@ import io.ktor.http.headersOf
 import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertNull
 
 private fun engineOf(body: String, record: MutableList<HttpRequestData>): HttpClient {
     val engine = MockEngine { request ->
@@ -76,16 +75,16 @@ class AgentMemoryPlacementTest {
     }
 
     @Test
-    fun reprocessIsNoBodyPut() = runTest {
+    fun reprocessPutsTheReplacementFile() = runTest {
         val rec = mutableListOf<HttpRequestData>()
         val body = """{"contentHash":"h","deduplicated":false,"id":"doc:1","status":"queued"}"""
         val s = AgentMemory("ctx", "sk", "https://api.memory.dev", httpClient = engineOf(body, rec))
-        val r = s.documents.reprocess("doc:1")
+        val r = s.documents.reprocess("doc:1", "new text".encodeToByteArray(), "notes.txt", "text/plain")
         assertEquals("doc:1", r.id)
         val req = rec.single()
         assertEquals("PUT", req.method.value)
         assertEquals("https://api.memory.dev/api/v1/ctx/documents/doc%3A1", req.url.toString())
-        assertNull(req.headers[HttpHeaders.ContentType])
+        assertEquals("multipart/form-data", req.body.contentType?.withoutParameters()?.toString())
     }
 
     @Test

@@ -76,6 +76,19 @@ public class AgentMemoryServerException(
     cause: Throwable? = null,
 ) : AgentMemoryException(status, title, detail, typeUri, instance, extensions, cause)
 
+/**
+ * A response whose status no other subclass covers, such as 409 or 415. The JavaScript SDK
+ * raises its base `AgentMemoryError` for these.
+ */
+public class AgentMemoryHttpException(
+    status: Int,
+    title: String,
+    detail: String? = null,
+    typeUri: String? = null,
+    instance: String? = null,
+    extensions: Map<String, JsonElement> = emptyMap(),
+) : AgentMemoryException(status, title, detail, typeUri, instance, extensions)
+
 public class AgentMemoryTransportException(
     status: Int = 0,
     title: String = "Connection failed",
@@ -118,7 +131,7 @@ internal fun errorFromResponse(
             retryAfter = parseRetryAfter(headers),
         )
         status >= 500 -> AgentMemoryServerException(status, title, detail, typeUri, instance, extensions)
-        else -> AgentMemoryServerException(status, title, detail, typeUri, instance, extensions)
+        else -> AgentMemoryHttpException(status, title, detail, typeUri, instance, extensions)
     }
 }
 

@@ -230,7 +230,7 @@ public class AgentMemory(
     /** Caller identity and resolved grants. Maps to `GET /{ctx}/me`. */
     public suspend fun whoami(onBehalfOf: String? = null): WhoamiResponse {
         val body = transport.get("$base/me", headers = onBehalfOfHeader(onBehalfOf))
-        return transport.json.decodeFromJsonElement(WhoamiResponse.serializer(), body!!)
+        return transport.decode(WhoamiResponse.serializer(), body)
     }
 
     /** Liveness probe. Not context-scoped, hits `GET /api/v1/health`. */

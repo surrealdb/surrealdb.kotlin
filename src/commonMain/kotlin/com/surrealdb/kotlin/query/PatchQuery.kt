@@ -19,8 +19,8 @@ public class PatchQuery internal constructor(
 
     public fun compile(): BoundQuery {
         val q = BoundQuery()
-        q.appendLiteral("UPDATE ONLY ")
-        q.appendValue(what)
+        q.appendLiteral("UPDATE ")
+        q.appendTarget(what)
         q.appendLiteral(" PATCH ")
         q.bind(patches)
         cond?.let { q.appendLiteral(" WHERE "); it.compile(q) }

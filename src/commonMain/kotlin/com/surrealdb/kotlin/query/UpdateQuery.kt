@@ -21,8 +21,8 @@ public class UpdateQuery internal constructor(
 
     public fun compile(): BoundQuery {
         val q = BoundQuery()
-        q.appendLiteral("UPDATE ONLY ")
-        q.appendValue(what)
+        q.appendLiteral("UPDATE ")
+        q.appendTarget(what)
         data?.let {
             q.appendLiteral(" CONTENT ")
             q.bind(it)

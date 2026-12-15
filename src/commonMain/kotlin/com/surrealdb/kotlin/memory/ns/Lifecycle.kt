@@ -16,12 +16,12 @@ public class LifecycleNamespace internal constructor(
 
     public suspend fun expire(onBehalfOf: String? = null): LifecycleResponseJson {
         val body = transport.post("$base/expire", buildJsonObject {}, onBehalfOfHeader(onBehalfOf))
-        return transport.json.decodeFromJsonElement(LifecycleResponseJson.serializer(), body!!)
+        return transport.decode(LifecycleResponseJson.serializer(), body)
     }
 
     public suspend fun decay(onBehalfOf: String? = null): LifecycleResponseJson {
         val body = transport.post("$base/decay", buildJsonObject {}, onBehalfOfHeader(onBehalfOf))
-        return transport.json.decodeFromJsonElement(LifecycleResponseJson.serializer(), body!!)
+        return transport.decode(LifecycleResponseJson.serializer(), body)
     }
 
     public suspend fun fsck(
@@ -36,6 +36,6 @@ public class LifecycleNamespace internal constructor(
             maxResults?.let { put("maxResults", it) }
         }
         val body = transport.post("$ctxBase/fsck", payload, onBehalfOfHeader(onBehalfOf))
-        return transport.json.decodeFromJsonElement(FsckReportJson.serializer(), body!!)
+        return transport.decode(FsckReportJson.serializer(), body)
     }
 }

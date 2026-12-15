@@ -24,10 +24,9 @@ internal interface SurrealProtocol {
     suspend fun signup(params: JsonObject, session: SessionSnapshot): JsonElement
     suspend fun signin(params: JsonObject, session: SessionSnapshot): JsonElement
     suspend fun authenticate(token: String, session: SessionSnapshot): JsonElement
+    suspend fun refresh(tokens: JsonObject, session: SessionSnapshot): JsonElement
     suspend fun invalidate(session: SessionSnapshot): JsonElement
     suspend fun reset(session: SessionSnapshot): JsonElement
-    suspend fun set(name: String, value: JsonElement, session: SessionSnapshot): JsonElement
-    suspend fun unset(name: String, session: SessionSnapshot): JsonElement
 
     // Transaction operations
     suspend fun begin(session: SessionSnapshot): String

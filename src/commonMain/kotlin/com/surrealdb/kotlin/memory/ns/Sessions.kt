@@ -41,15 +41,14 @@ public class AgentMemorySession internal constructor(
             mapOf("limit" to limit, "offset" to offset),
             onBehalfOfHeader(onBehalfOf),
         ) ?: return emptyList()
-        return transport.json
-            .decodeFromJsonElement(TurnListResponseJson.serializer(), body)
+        return transport.decode(TurnListResponseJson.serializer(), body)
             .turns
     }
 
     public suspend fun context(query: String, onBehalfOf: String? = null): SessionContextResponseJson {
         val payload = buildJsonObject { put("query", query) }
         val body = transport.post("$base/context", payload, onBehalfOfHeader(onBehalfOf))
-        return transport.json.decodeFromJsonElement(SessionContextResponseJson.serializer(), body!!)
+        return transport.decode(SessionContextResponseJson.serializer(), body)
     }
 
     /** Persist a turn against this session. Maps to `POST /{ctx}/facts` with this session id. */
@@ -108,7 +107,7 @@ public class SessionsNamespace internal constructor(
         }
         val body = transport.post(base, payload, onBehalfOfHeader(onBehalfOf))
             ?: error("Expected JSON object from session create, got null")
-        val info = transport.json.decodeFromJsonElement(SessionResponseJson.serializer(), body)
+        val info = transport.decode(SessionResponseJson.serializer(), body)
         return AgentMemorySession(transport, contextId, info)
     }
 
@@ -125,7 +124,7 @@ public class SessionsNamespace internal constructor(
     ): SessionContextResponseJson {
         val payload = buildJsonObject { put("query", query) }
         val body = transport.post("$base/${quotePath(sessionId)}/context", payload, onBehalfOfHeader(onBehalfOf))
-        return transport.json.decodeFromJsonElement(SessionContextResponseJson.serializer(), body!!)
+        return transport.decode(SessionContextResponseJson.serializer(), body)
     }
 
     /** List the turns recorded against a session. Maps to `GET /{ctx}/sessions/{id}/turns`. */
@@ -140,8 +139,7 @@ public class SessionsNamespace internal constructor(
             mapOf("limit" to limit, "offset" to offset),
             onBehalfOfHeader(onBehalfOf),
         ) ?: return emptyList()
-        return transport.json
-            .decodeFromJsonElement(TurnListResponseJson.serializer(), body)
+        return transport.decode(TurnListResponseJson.serializer(), body)
             .turns
     }
 }
