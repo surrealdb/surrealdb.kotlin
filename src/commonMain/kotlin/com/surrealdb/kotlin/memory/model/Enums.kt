@@ -23,6 +23,9 @@ public enum class Tier(public val wire: String) {
     @SerialName("direct") DIRECT("direct"),
     @SerialName("cache") CACHE("cache"),
     @SerialName("hybrid") HYBRID("hybrid"),
+    @SerialName("escalated") ESCALATED("escalated"),
+
+    @Deprecated("The server no longer sends this tier; it sends ESCALATED.")
     @SerialName("full_context") FULL_CONTEXT("full_context"),
 }
 
@@ -30,8 +33,10 @@ public enum class Tier(public val wire: String) {
 public enum class ResultKind(public val wire: String) {
     @SerialName("attribute") ATTRIBUTE("attribute"),
     @SerialName("entity") ENTITY("entity"),
+    @SerialName("action") ACTION("action"),
     @SerialName("chunk") CHUNK("chunk"),
     @SerialName("memory_chunk") MEMORY_CHUNK("memory_chunk"),
+    @SerialName("turn") TURN("turn"),
     @SerialName("section") SECTION("section"),
 }
 

@@ -165,6 +165,9 @@ internal class WebSocketEngine(
 
                 stateMutex.withLock { if (wsSession === newSession) wsSession = null }
                 resetAppliedContext()
+                // shortcut: live queries die with the socket and are not registered again, so they
+                // end with an error rather than going quiet; restarting them needs P3's sessions.
+                endLiveQueries(SurrealTransportException("The connection was lost, which ended this live query", cause))
 
                 publishEvent(SurrealConnectionEvent.Disconnected)
                 if (cause != null && cause !is CancellationException) {
@@ -239,7 +242,8 @@ internal class WebSocketEngine(
         }
 
         return try {
-            withTimeout(config.requestTimeoutMillis) { deferred.await() }
+            if (config.requestTimeoutMillis > 0) withTimeout(config.requestTimeoutMillis) { deferred.await() }
+            else deferred.await()
         } finally {
             stateMutex.withLock { pendingRequests.remove(request.id) }
         }
@@ -335,6 +339,11 @@ internal class WebSocketEngine(
         }
 
         pending.forEach { it.deferred.completeExceptionally(cause) }
+        channels.forEach { it.close(cause) }
+    }
+
+    private suspend fun endLiveQueries(cause: SurrealTransportException) {
+        val channels = stateMutex.withLock { liveChannels.values.toList().also { liveChannels.clear() } }
         channels.forEach { it.close(cause) }
     }
 

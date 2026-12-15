@@ -3,12 +3,11 @@ package com.surrealdb.kotlin.query
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
-import kotlinx.serialization.json.buildJsonObject
 
 /**
- * Convert an arbitrary value into a [JsonElement] for binding. Accepts the
- * SDK's typed value wrappers ([Table], [RecordId], [RecordIdRange]) plus the
- * normal Kotlin types. Throws for anything we can't represent on the wire.
+ * Convert a value into a [JsonElement] for binding: a [JsonElement], `String`, `Boolean`
+ * or `Number`. Throws for anything JSON cannot represent, including [Table], [RecordId] and
+ * [RecordIdRange]; interpolate those with `surql { value(...) }` or a query builder instead.
  */
 public fun toJson(value: Any?): JsonElement = when (value) {
     null -> kotlinx.serialization.json.JsonNull
@@ -16,21 +15,14 @@ public fun toJson(value: Any?): JsonElement = when (value) {
     is String -> JsonPrimitive(value)
     is Boolean -> JsonPrimitive(value)
     is Number -> JsonPrimitive(value)
-    is Table -> buildJsonObject { put("\$type", JsonPrimitive("table")); put("name", JsonPrimitive(value.name)) }
-    is RecordId -> buildJsonObject {
-        put("\$type", JsonPrimitive("record"))
-        put("tb", JsonPrimitive(value.table))
-        put("id", JsonPrimitive(value.id))
-    }
-    is RecordIdRange -> buildJsonObject {
-        put("\$type", JsonPrimitive("recordrange"))
-        put("tb", JsonPrimitive(value.table))
-        value.start?.let { put("start", JsonPrimitive(it)) }
-        value.end?.let { put("end", JsonPrimitive(it)) }
-        put("includeEnd", JsonPrimitive(value.includeEnd))
-    }
+    // shortcut: JSON has no table or record link type, so the server would store a plain
+    // object or string; refuse until P6 sends CBOR, which can carry them.
+    is Table, is RecordId, is RecordIdRange -> throw IllegalArgumentException(
+        "A ${value::class.simpleName} cannot be sent as a JSON parameter. Interpolate it with " +
+            "surql { value(...) } or pass it to a query builder, which writes type::table/type::record."
+    )
     else -> throw IllegalArgumentException(
-        "Cannot bind value of type ${value::class.simpleName}: $value — pass a JsonElement, Table, RecordId or a primitive."
+        "Cannot bind value of type ${value::class.simpleName}: $value - pass a JsonElement or a primitive."
     )
 }
 
@@ -55,7 +47,7 @@ internal fun BoundQuery.appendValue(value: Any?): BoundQuery = apply {
             appendLiteral("type::record(")
             bind(JsonPrimitive(value.table))
             appendLiteral(", ")
-            bind(JsonPrimitive(value.id))
+            bind(toJson(value.id))
             appendLiteral(")")
         }
         is RecordIdRange -> {
@@ -67,12 +59,19 @@ internal fun BoundQuery.appendValue(value: Any?): BoundQuery = apply {
             }
             appendLiteral(value.table)
             appendLiteral(":")
-            if (value.start != null) bind(JsonPrimitive(value.start)) else appendLiteral("..")
+            if (value.start != null) bind(toJson(value.start)) else appendLiteral("..")
             if (value.start != null) appendLiteral(if (value.includeEnd) "..=" else "..")
-            if (value.end != null) bind(JsonPrimitive(value.end))
+            if (value.end != null) bind(toJson(value.end))
         }
         else -> bind(toJson(value))
     }
+}
+
+// `ONLY` makes the server return one value instead of an array, and fails when a table holds
+// more than one record, so it is only for a single record (as in the JavaScript SDK).
+internal fun BoundQuery.appendTarget(what: Any): BoundQuery = apply {
+    if (what is RecordId) appendLiteral("ONLY ")
+    appendValue(what)
 }
 
 /**

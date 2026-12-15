@@ -17,8 +17,8 @@ public class CreateQuery internal constructor(
 
     public fun compile(): BoundQuery {
         val q = BoundQuery()
-        q.appendLiteral("CREATE ONLY ")
-        q.appendValue(what)
+        q.appendLiteral("CREATE ")
+        q.appendTarget(what)
         data?.let {
             q.appendLiteral(" CONTENT ")
             q.bind(it)

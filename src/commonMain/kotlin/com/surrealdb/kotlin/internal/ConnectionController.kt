@@ -221,9 +221,11 @@ internal class ConnectionController(
     private fun defaultHttpClient(config: SurrealClientConfig): HttpClient = HttpClient {
         install(WebSockets)
         install(HttpTimeout) {
-            requestTimeoutMillis = config.requestTimeoutMillis
-            connectTimeoutMillis = config.requestTimeoutMillis
-            socketTimeoutMillis = config.requestTimeoutMillis
+            // 0 means no limit; HttpTimeout would otherwise fall back to the engine's own default.
+            val limit = config.requestTimeoutMillis.takeIf { it > 0 }
+            requestTimeoutMillis = limit ?: HttpTimeout.INFINITE_TIMEOUT_MS
+            socketTimeoutMillis = limit ?: HttpTimeout.INFINITE_TIMEOUT_MS
+            connectTimeoutMillis = limit ?: 30_000
         }
         expectSuccess = false
     }

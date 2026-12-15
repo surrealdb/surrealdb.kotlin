@@ -19,6 +19,7 @@ import kotlinx.serialization.json.buildJsonArray
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNotNull
 import org.junit.jupiter.api.Assertions.assertTrue
@@ -312,6 +313,32 @@ class SurrealJvmIntegrationTest {
             // The renewed token works, and the namespace it carries is in use.
             val result = client.query("RETURN [\$access, session::ns()]").jsonArray[0].jsonObject["result"]
             assertEquals("""["account","renewal"]""", result.toString())
+        } finally {
+            client.close()
+        }
+    }
+
+    @Test
+    fun `builders reach whole tables and keys of every type`(): Unit = runBlocking {
+        assumeTrue(System.getenv("SURREAL_RUN_INTEGRATION") == "true")
+        val endpoint = System.getenv("SURREAL_JVM_ENDPOINT") ?: "http://127.0.0.1:8000"
+
+        val client = SurrealClient(SurrealClientConfig(url = endpoint))
+        try {
+            client.signin(buildJsonObject {
+                put("user", JsonPrimitive("root"))
+                put("pass", JsonPrimitive("root"))
+            })
+            client.use("main", "main")
+            client.query("CREATE target:1 SET n = 1; CREATE target:`1` SET n = 2")
+
+            // A whole table with more than one record: `ONLY` would make these fail.
+            assertEquals(2, client.select(Table("target")).await().jsonArray.size)
+            assertEquals(2, client.update(Table("target")).content(buildJsonObject { put("n", JsonPrimitive(3)) }).await().jsonArray.size)
+
+            // An integer key and a string key are different records.
+            assertEquals("target:1", client.select(RecordId("target", 1)).await().jsonObject["id"]?.jsonPrimitive?.content)
+            assertEquals("target:`1`", client.select(RecordId("target", "1")).await().jsonObject["id"]?.jsonPrimitive?.content)
         } finally {
             client.close()
         }

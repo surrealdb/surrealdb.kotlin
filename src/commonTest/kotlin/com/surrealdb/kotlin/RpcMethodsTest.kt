@@ -204,11 +204,11 @@ class RpcMethodsTest {
         """{"id":"1","result":[{"status":"OK","time":"1ms","result":$stub}]}"""
 
     @Test
-    fun `select builder compiles to SELECT FROM ONLY with table binding`() = runTest {
+    fun `select builder compiles to SELECT FROM with table binding`() = runTest {
         val h = Harness().apply { stubResult = envelope() }
         h.client.select(Table("person")).await()
         assertEquals("query", h.lastMethod)
-        assertTrue(h.lastSurql().startsWith("SELECT * FROM ONLY type::table("))
+        assertTrue(h.lastSurql().startsWith("SELECT * FROM type::table("))
         // Bound table name lives in the vars object (second param).
         val vars = h.lastParams?.get(1)?.jsonObject
         assertEquals("person", vars?.values?.firstOrNull()?.jsonPrimitive?.content)

@@ -158,7 +158,7 @@ scope.launch {
 SurrealClientConfig(
     url = "wss://example.com",
     autoConnect = true,
-    requestTimeoutMillis = 30_000,
+    requestTimeoutMillis = 0,  // 0 means no limit
     reconnect = ReconnectConfig(
         enabled = true,
         initialDelayMillis = 250,
@@ -297,7 +297,7 @@ memory.documents.get(doc.id)
 memory.documents.chunks(doc.id, page = 0, pageSize = 50)
 memory.documents.list(status = "ready", mimeType = "application/pdf")
 memory.documents.fetchRaw(doc.id)
-memory.documents.reprocess(doc.id)        // re-run the ingestion pipeline
+memory.documents.reprocess(doc.id, newBytes, "notes.txt")  // replace the bytes and re-run ingestion
 memory.documents.recomputeLinks()
 memory.documents.delete(doc.id)
 ```

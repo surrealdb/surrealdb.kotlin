@@ -7,6 +7,7 @@ import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.Json
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
 import kotlin.test.assertTrue
 
 /**
@@ -27,12 +28,34 @@ class QueryBuilderTest {
 
     private fun bindings(q: BoundQuery): Map<String, JsonElement> = q.bindings
 
+    // ── targets ──
+
+    @Test
+    fun `only a single record target gets ONLY`() {
+        assertTrue(SelectQuery(dispatcher, Table("person")).compile().surql.startsWith("SELECT * FROM type::table("))
+        assertTrue(UpdateQuery(dispatcher, Table("person")).compile().surql.startsWith("UPDATE type::table("))
+        assertTrue(DeleteQuery(dispatcher, RecordId("person", "a")).compile().surql.startsWith("DELETE ONLY type::record("))
+    }
+
+    @Test
+    fun `a record id keeps the type of its key`() {
+        assertTrue(JsonPrimitive(1) in SelectQuery(dispatcher, RecordId("person", 1)).compile().bindings.values)
+        assertTrue(JsonPrimitive("1") in SelectQuery(dispatcher, RecordId("person", "1")).compile().bindings.values)
+        assertFailsWith<IllegalArgumentException> { RecordId("person", 1.5) }
+    }
+
+    @Test
+    fun `typed values are refused as JSON parameters`() {
+        assertFailsWith<IllegalArgumentException> { surql("RETURN \$id", "id" to RecordId("person", 1)) }
+        assertFailsWith<IllegalArgumentException> { surql { param("tb", Table("person")) } }
+    }
+
     // ── select ──
 
     @Test
-    fun `select from table emits SELECT FROM ONLY with bound table name`() {
+    fun `select from table emits SELECT FROM with bound table name`() {
         val q = SelectQuery(dispatcher, Table("person")).compile()
-        assertTrue(q.surql.startsWith("SELECT * FROM ONLY type::table("))
+        assertTrue(q.surql.startsWith("SELECT * FROM type::table("))
         assertEquals(1, q.bindings.size)
         assertEquals("person", q.bindings.values.first().toString().trim('"'))
     }
@@ -47,13 +70,13 @@ class QueryBuilderTest {
     @Test
     fun `select fields emits comma-separated field list`() {
         val q = SelectQuery(dispatcher, Table("person")).fields("id", "name", "age").compile()
-        assertTrue(q.surql.startsWith("SELECT id, name, age FROM ONLY"))
+        assertTrue(q.surql.startsWith("SELECT id, name, age FROM type::table("))
     }
 
     @Test
     fun `select value emits VALUE clause`() {
         val q = SelectQuery(dispatcher, Table("person")).value("name").compile()
-        assertTrue(q.surql.startsWith("SELECT VALUE name FROM ONLY"))
+        assertTrue(q.surql.startsWith("SELECT VALUE name FROM type::table("))
     }
 
     @Test
@@ -113,12 +136,12 @@ class QueryBuilderTest {
     }
 
     @Test
-    fun `upsert with where compiles to UPSERT ONLY then WHERE`() {
+    fun `upsert with where compiles to UPSERT then WHERE`() {
         val q = UpsertQuery(dispatcher, Table("person"))
             .content(buildJsonObject { put("name", JsonPrimitive("X")) })
             .where(field("email") eq "x@y.z")
             .compile()
-        assertTrue(q.surql.startsWith("UPSERT ONLY type::table("))
+        assertTrue(q.surql.startsWith("UPSERT type::table("))
         assertTrue(q.surql.contains(" CONTENT "))
         assertTrue(q.surql.contains(" WHERE (email = "))
     }
@@ -138,11 +161,11 @@ class QueryBuilderTest {
     }
 
     @Test
-    fun `delete with where compiles to DELETE ONLY then WHERE`() {
+    fun `delete with where compiles to DELETE then WHERE`() {
         val q = DeleteQuery(dispatcher, Table("person"))
             .where(field("active") eq false)
             .compile()
-        assertTrue(q.surql.startsWith("DELETE ONLY type::table("))
+        assertTrue(q.surql.startsWith("DELETE type::table("))
         assertTrue(q.surql.contains(" WHERE (active = "))
     }
 

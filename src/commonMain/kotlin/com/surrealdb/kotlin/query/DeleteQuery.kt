@@ -16,8 +16,8 @@ public class DeleteQuery internal constructor(
 
     public fun compile(): BoundQuery {
         val q = BoundQuery()
-        q.appendLiteral("DELETE ONLY ")
-        q.appendValue(what)
+        q.appendLiteral("DELETE ")
+        q.appendTarget(what)
         cond?.let { q.appendLiteral(" WHERE "); it.compile(q) }
         returnMode?.render(q)
         return q
